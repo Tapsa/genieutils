@@ -1,6 +1,6 @@
 /*
     <one line to give the program's name and a brief idea of what it does.>
-    Copyright (C) 2018 - 2021  Mikko "Tapsa" P
+    Copyright (C) 2018 - 2026  Mikko "Tapsa" P
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Lesser General Public License as published by
@@ -20,7 +20,6 @@
 #define GENIE_SMPFRAME_H
 
 #include "genie/file/ISerializable.h"
-#include "genie/util/Logger.h"
 
 #include <istream>
 #include <vector>
@@ -39,6 +38,8 @@ public:
   std::vector<uint8_t> alpha_channel;
   std::vector<ColorXY16> player_color_mask;
 };
+
+class Logger;
 
 //------------------------------------------------------------------------------
 /// This format is superseded by SMX.

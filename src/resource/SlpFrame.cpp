@@ -1,7 +1,7 @@
 /*
     <one line to give the program's name and a brief idea of what it does.>
     Copyright (C) 2011  Armin Preiml
-    Copyright (C) 2015 - 2021  Mikko "Tapsa" P
+    Copyright (C) 2015 - 2026  Mikko "Tapsa" P
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Lesser General Public License as published by
@@ -20,17 +20,17 @@
 #include "genie/resource/SlpFrame.h"
 
 #include <iostream>
-//Debug
 #include <cassert>
 #include <stdexcept>
 #include <chrono>
 
+#include "genie/util/Logger.h"
 #include "genie/resource/Color.h"
 
 namespace genie
 {
 
-Logger& SlpFrame::log = Logger::getLogger("genie.SlpFrame");
+Logger &SlpFrame::log = Logger::getLogger("genie.SlpFrame");
 const char* CNT_SETS[] = {"CNT_LEFT", "CNT_SAME", "CNT_DIFF", "CNT_TRANSPARENT", "CNT_FEATHERING", "CNT_PLAYER", "CNT_SHIELD", "CNT_PC_OUTLINE", "CNT_SHADOW"};
 
 //------------------------------------------------------------------------------

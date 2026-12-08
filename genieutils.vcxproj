@@ -327,7 +327,10 @@
     <ClInclude Include="include\genie\resource\BinaFile.h" />
     <ClInclude Include="include\genie\resource\Color.h" />
     <ClInclude Include="include\genie\resource\DrsFile.h" />
+    <ClInclude Include="include\genie\resource\DxtDecoder.h" />
     <ClInclude Include="include\genie\resource\PalFile.h" />
+    <ClInclude Include="include\genie\resource\SldFile.h" />
+    <ClInclude Include="include\genie\resource\SldFrame.h" />
     <ClInclude Include="include\genie\resource\SlpFile.h" />
     <ClInclude Include="include\genie\resource\SlpFrame.h" />
     <ClInclude Include="include\genie\resource\SmpFile.h" />
@@ -385,6 +388,8 @@
     <ClCompile Include="src\resource\Color.cpp" />
     <ClCompile Include="src\resource\DrsFile.cpp" />
     <ClCompile Include="src\resource\PalFile.cpp" />
+    <ClCompile Include="src\resource\SldFile.cpp" />
+    <ClCompile Include="src\resource\SldFrame.cpp" />
     <ClCompile Include="src\resource\SlpFile.cpp" />
     <ClCompile Include="src\resource\SlpFrame.cpp" />
     <ClCompile Include="src\resource\SmpFile.cpp" />
@@ -399,6 +404,7 @@
     <ClCompile Include="src\util\Logger.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="CREDITS" />
     <None Include="README.md" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

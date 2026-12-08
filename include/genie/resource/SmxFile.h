@@ -1,6 +1,6 @@
 /*
     <one line to give the program's name and a brief idea of what it does.>
-    Copyright (C) 2021  Mikko "Tapsa" P
+    Copyright (C) 2021 - 2026  Mikko "Tapsa" P
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Lesser General Public License as published by
@@ -23,13 +23,14 @@
 #include <vector>
 
 #include "genie/file/IFile.h"
-#include "genie/util/Logger.h"
 #include "PalFile.h"
 #include "SmxFrame.h"
 #include "SpriteFile.h"
 
 namespace genie
 {
+
+class Logger;
 
 //------------------------------------------------------------------------------
 /// A smx file stores one or several images encoded using simple commands.

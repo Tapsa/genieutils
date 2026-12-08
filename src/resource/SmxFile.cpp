@@ -1,6 +1,6 @@
 /*
     <one line to give the program's name and a brief idea of what it does.>
-    Copyright (C) 2021  Mikko "Tapsa" P
+    Copyright (C) 2021 - 2026  Mikko "Tapsa" P
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Lesser General Public License as published by
@@ -21,13 +21,14 @@
 #include <stdexcept>
 #include <chrono>
 
+#include "genie/util/Logger.h"
 #include "genie/resource/SmxFrame.h"
 #include "genie/resource/PalFile.h"
 
 namespace genie
 {
 
-Logger& SmxFile::log = Logger::getLogger("genie.SmxFile");
+Logger &SmxFile::log = Logger::getLogger("genie.SmxFile");
 
 //------------------------------------------------------------------------------
 SmxFile::SmxFile() : IFile()

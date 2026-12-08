@@ -1,6 +1,6 @@
 /*
     <one line to give the program's name and a brief idea of what it does.>
-    Copyright (C) 2018 - 2021  Mikko "Tapsa" P
+    Copyright (C) 2018 - 2026  Mikko "Tapsa" P
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Lesser General Public License as published by
@@ -21,13 +21,14 @@
 #include <stdexcept>
 #include <chrono>
 
+#include "genie/util/Logger.h"
 #include "genie/resource/SmpFrame.h"
 #include "genie/resource/PalFile.h"
 
 namespace genie
 {
 
-Logger& SmpFile::log = Logger::getLogger("genie.SmpFile");
+Logger &SmpFile::log = Logger::getLogger("genie.SmpFile");
 
 //------------------------------------------------------------------------------
 SmpFile::SmpFile() : IFile()

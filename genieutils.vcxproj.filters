@@ -195,6 +195,15 @@
     <ClInclude Include="include\genie\resource\SpriteFile.h">
       <Filter>Sprites</Filter>
     </ClInclude>
+    <ClInclude Include="include\genie\resource\DxtDecoder.h">
+      <Filter>Sprites</Filter>
+    </ClInclude>
+    <ClInclude Include="include\genie\resource\SldFile.h">
+      <Filter>Sprites</Filter>
+    </ClInclude>
+    <ClInclude Include="include\genie\resource\SldFrame.h">
+      <Filter>Sprites</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\file\Compressor.cpp">
@@ -356,8 +365,15 @@
     <ClCompile Include="src\resource\SmxFrame.cpp">
       <Filter>Sprites</Filter>
     </ClCompile>
+    <ClCompile Include="src\resource\SldFile.cpp">
+      <Filter>Sprites</Filter>
+    </ClCompile>
+    <ClCompile Include="src\resource\SldFrame.cpp">
+      <Filter>Sprites</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="CREDITS" />
     <None Include="README.md" />
   </ItemGroup>
 </Project>

@@ -1,7 +1,7 @@
 /*
     <one line to give the program's name and a brief idea of what it does.>
     Copyright (C) 2011  Armin Preiml
-    Copyright (C) 2015 - 2021  Mikko "Tapsa" P
+    Copyright (C) 2015 - 2026  Mikko "Tapsa" P
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Lesser General Public License as published by
@@ -21,7 +21,6 @@
 #define GENIE_SLPFRAME_H
 
 #include "genie/file/ISerializable.h"
-#include "genie/util/Logger.h"
 
 #include <istream>
 #include <vector>
@@ -56,6 +55,8 @@ struct SlpSaveData
   std::vector<uint32_t> cmd_offsets;
   std::vector<uint8_t> commands;
 };
+
+class Logger;
 
 //------------------------------------------------------------------------------
 /// Class for reading a frame of a slp file. Once loaded the image can be
@@ -138,7 +139,7 @@ public:
   //
   inline uint32_t getHeight(void) const { return full_height_; }
 
-    //----------------------------------------------------------------------------
+  //----------------------------------------------------------------------------
   /// Get image's hotspot x.
   //
   inline int32_t getHotspotX(void) const { return full_hotspot_x_; }
@@ -247,7 +248,18 @@ private:
   //
   uint8_t getPixelCountFromData(uint8_t data);
 
-  enum cnt_type {CNT_LEFT, CNT_SAME, CNT_DIFF, CNT_TRANSPARENT, CNT_FEATHERING, CNT_PLAYER, CNT_SHIELD, CNT_PC_OUTLINE, CNT_SHADOW};
+  enum cnt_type
+  {
+    CNT_LEFT,
+    CNT_SAME,
+    CNT_DIFF,
+    CNT_TRANSPARENT,
+    CNT_FEATHERING,
+    CNT_PLAYER,
+    CNT_SHIELD,
+    CNT_PC_OUTLINE,
+    CNT_SHADOW
+  };
   void handleColors(cnt_type count_type, uint32_t row, uint32_t col, uint32_t count, std::vector<uint8_t> &commands);
   void handleSpecial(uint8_t cmd, uint32_t row, uint32_t col, uint32_t count, uint32_t pixs, std::vector<uint8_t> &commands);
   void pushPixelsToBuffer(uint32_t row, uint32_t col, uint32_t count, std::vector<uint8_t> &commands);

@@ -1,6 +1,6 @@
 /*
     <one line to give the program's name and a brief idea of what it does.>
-    Copyright (C) 2021  Mikko "Tapsa" P
+    Copyright (C) 2021 - 2026  Mikko "Tapsa" P
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Lesser General Public License as published by
@@ -20,7 +20,6 @@
 #define GENIE_SMXFRAME_H
 
 #include "genie/file/ISerializable.h"
-#include "genie/util/Logger.h"
 
 #include <istream>
 #include <vector>
@@ -45,6 +44,7 @@ public:
 struct SmxLayerInfo
 {
   friend class SmxFrame;
+
 private:
   uint16_t width;
   uint16_t height;
@@ -55,6 +55,8 @@ private:
   int32_t offset_x = 0;
   int32_t offset_y = 0;
 };
+
+class Logger;
 
 //------------------------------------------------------------------------------
 /// Class for reading a frame of a SMX file. Once loaded the image can be

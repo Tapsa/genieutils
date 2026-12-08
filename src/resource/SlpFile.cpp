@@ -1,7 +1,7 @@
 /*
     <one line to give the program's name and a brief idea of what it does.>
     Copyright (C) 2011  Armin Preiml
-    Copyright (C) 2015 - 2022  Mikko "Tapsa" P
+    Copyright (C) 2015 - 2026  Mikko "Tapsa" P
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Lesser General Public License as published by
@@ -23,6 +23,7 @@
 #include <stdexcept>
 #include <chrono>
 
+#include "genie/util/Logger.h"
 #include "genie/resource/SlpFrame.h"
 #include "genie/resource/PalFile.h"
 
@@ -31,7 +32,7 @@
 namespace genie
 {
 
-Logger& SlpFile::log = Logger::getLogger("genie.SlpFile");
+Logger &SlpFile::log = Logger::getLogger("genie.SlpFile");
 
 //------------------------------------------------------------------------------
 SlpFile::SlpFile() : IFile()
@@ -172,7 +173,8 @@ void SlpFile::saveFile()
   }
 #ifndef NDEBUG
   std::chrono::time_point<std::chrono::system_clock> endTime = std::chrono::system_clock::now();
-  log.debug("SLP (%u bytes) saving took [%u] milliseconds", slp_offset, std::chrono::duration_cast<std::chrono::milliseconds>(endTime - startTime).count());
+  log.debug("SLP (%u bytes) saving took [%u] milliseconds", slp_offset,
+    std::chrono::duration_cast<std::chrono::milliseconds>(endTime - startTime).count());
 #endif
 }
 

@@ -1,6 +1,6 @@
 /*
     <one line to give the program's name and a brief idea of what it does.>
-    Copyright (C) 2018 - 2021  Mikko "Tapsa" P
+    Copyright (C) 2018 - 2026  Mikko "Tapsa" P
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Lesser General Public License as published by
@@ -24,13 +24,14 @@
 #include <stdexcept>
 #include <chrono>
 
+#include "genie/util/Logger.h"
 #include "genie/resource/Color.h"
 
 namespace genie
 {
 
-Logger& SmpFrame::log = Logger::getLogger("genie.SmpFrame");
-extern const char* CNT_SETS;
+Logger &SmpFrame::log = Logger::getLogger("genie.SmpFrame");
+extern const char *CNT_SETS;
 
 //------------------------------------------------------------------------------
 SmpFrame::SmpFrame()
@@ -76,8 +77,8 @@ size_t SmpFrame::load(std::istream &istr, std::streampos offset)
   }
   else
   {
-     log.error("No layers");
-     return sizeof(SmpFrame);
+    log.error("No layers");
+    return sizeof(SmpFrame);
   }
 
   img_data.pixel_indexes.resize(layer_width_ * layer_height_);

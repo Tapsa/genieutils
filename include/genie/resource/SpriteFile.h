@@ -1,6 +1,6 @@
 /*
     <one line to give the program's name and a brief idea of what it does.>
-    Copyright (C) 2021  Mikko "Tapsa" P
+    Copyright (C) 2021 - 2026  Mikko "Tapsa" P
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Lesser General Public License as published by
@@ -41,13 +41,17 @@ public:
   /// @return true if the sprite is of SLP format.
   virtual bool isSLP(void) const { return false; }
 
-  /// Check if the sprite is of SLP format.
-  /// @return true if the sprite is of SLP format.
+  /// Check if the sprite is of SMP format.
+  /// @return true if the sprite is of SMP format.
   virtual bool isSMP(void) const { return false; }
 
-  /// Check if the sprite is of SLP format.
-  /// @return true if the sprite is of SLP format.
+  /// Check if the sprite is of SMX format.
+  /// @return true if the sprite is of SMX format.
   virtual bool isSMX(void) const { return false; }
+
+  /// Check if the sprite is of SLD format.
+  /// @return true if the sprite is of SLD format.
+  virtual bool isSLD(void) const { return false; }
 
   /// Return approximate size in memory.
   /// @return bytes of memory consumed.
