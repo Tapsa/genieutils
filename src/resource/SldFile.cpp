@@ -69,10 +69,12 @@ void SldFile::loadFile()
   frames_.resize(num_frames_);
   size_in_memory_ = sizeof(SldFile);
 
+  SldFramePtr previous_frame;
   for (uint16_t f = 0; f < num_frames_; ++f)
   {
     frames_[f] = std::make_shared<SldFrame>();
-    size_in_memory_ += frames_[f]->load(*getIStream());
+    size_in_memory_ += frames_[f]->load(*getIStream(), previous_frame.get());
+    previous_frame = frames_[f];
   }
 
   loaded_ = true;
@@ -88,6 +90,15 @@ void genie::SldFile::loadAndRelease(char const *fileName)
 //------------------------------------------------------------------------------
 void genie::SldFile::unload()
 {
+  if (!loaded_)
+  {
+    log.warn("Trying to unload a not loaded sldfile!");
+  }
+
+  frames_.clear();
+  num_frames_ = 0;
+
+  loaded_ = false;
 }
 
 //------------------------------------------------------------------------------

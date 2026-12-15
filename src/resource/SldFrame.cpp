@@ -26,7 +26,7 @@ namespace genie
 
 Logger &SldFrame::log = Logger::getLogger("genie.SldFrame");
 
-size_t SldFrame::load(std::istream &istr)
+size_t SldFrame::load(std::istream &istr, const SldFrame *previous_frame)
 {
   setIStream(istr);
   setOperation(OP_READ);
@@ -119,7 +119,27 @@ size_t SldFrame::load(std::istream &istr)
     layer.pixels.resize(isDxt1 ? pixel_count * 4 : pixel_count);
     std::fill(layer.pixels.begin(), layer.pixels.end(), 0);
 
+    const bool reuse = (layer.flags & 0x80) != 0;
+    const SldLayer *prev_layer = nullptr;
+    if (reuse && previous_frame)
+    {
+      switch (type)
+      {
+        case SldLayer::Main: prev_layer = previous_frame->getMainLayer(); break;
+        case SldLayer::Shadow: prev_layer = previous_frame->getShadowLayer(); break;
+        case SldLayer::Damage: prev_layer = previous_frame->getDamageLayer(); break;
+        case SldLayer::PlayerColor: prev_layer = previous_frame->getPlayerColorLayer(); break;
+        default: break;
+      }
+
+      if (prev_layer && prev_layer->pixels.empty())
+      {
+        prev_layer = nullptr;
+      }
+    }
+
     // Walk commands and place blocks
+    const int channels = isDxt1 ? 4 : 1;
     const int blocks_x = (layer.width + 3) / 4;
     const int blocks_y = (layer.height + 3) / 4;
 
@@ -129,11 +149,60 @@ size_t SldFrame::load(std::istream &istr)
     for (const auto &cmd : commands)
     {
       // Skip
-      block_x += cmd.first;
-      while (block_x >= blocks_x)
+      for (int s = 0; s < cmd.first; ++s)
       {
-        block_x -= blocks_x;
-        ++block_y;
+        if (reuse && prev_layer)
+        {
+          // Canvas position of this block in the current layer
+          const int canvas_x = layer.offset_x + block_x * 4;
+          const int canvas_y = layer.offset_y + block_y * 4;
+
+          // Corresponding location inside the previous layer
+          const int prev_x = canvas_x - prev_layer->offset_x;
+          const int prev_y = canvas_y - prev_layer->offset_y;
+
+          if (prev_x >= 0 && prev_y >= 0 && prev_x + 4 <= prev_layer->width && prev_y + 4 <= prev_layer->height)
+          {
+            for (int py = 0; py < 4; ++py)
+            {
+              const int sy = prev_y + py;
+              const int dy = block_y * 4 + py;
+              if (sy < 0 || dy < 0)
+              {
+                continue;
+              }
+
+              for (int px = 0; px < 4; ++px)
+              {
+                const int sx = prev_x + px;
+                const int dx = block_x * 4 + px;
+                if (sx < 0 || dx < 0)
+                {
+                  continue;
+                }
+
+                const size_t src_off = static_cast<size_t>(sy * prev_layer->width + sx) * channels;
+                const size_t dst_off = static_cast<size_t>(dy * layer.width + dx) * channels;
+                if (src_off + channels <= prev_layer->pixels.size() && dst_off + channels <= layer.pixels.size())
+                {
+                  std::memcpy(&layer.pixels[dst_off], &prev_layer->pixels[src_off], channels);
+                }
+              }
+            }
+          }
+        }
+
+        ++block_x;
+        if (block_x >= blocks_x)
+        {
+          block_x = 0;
+          ++block_y;
+        }
+
+        if (block_y >= blocks_y)
+        {
+          break;
+        }
       }
 
       // Draw

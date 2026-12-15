@@ -44,7 +44,7 @@ struct SldLayer
   uint16_t width = 0;
   uint16_t height = 0;
 
-  uint8_t flags = 0; // bit 0 = reuse previous, bit 7 = special
+  uint8_t flags = 0;
 
   // Decompressed RGBA (or single channel for masks)
   // For main/damage: full RGBA
@@ -58,7 +58,7 @@ class Logger;
 class SldFrame : protected ISerializable
 {
 public:
-  size_t load(std::istream &istr);
+  size_t load(std::istream &istr, const SldFrame *previous_frame);
 
   uint16_t canvas_width = 0;
   uint16_t canvas_height = 0;
@@ -74,6 +74,8 @@ public:
 
   const SldLayer *getMainLayer() const { return &main_layer_; }
   const SldLayer *getShadowLayer() const { return &shadow_layer_; }
+  const SldLayer *getDamageLayer() const { return &damage_layer_; }
+  const SldLayer *getPlayerColorLayer() const { return &player_color_layer_; }
 
 private:
   static Logger &log;
