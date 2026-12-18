@@ -51,7 +51,7 @@ void SlpFile::serializeObject(void)
   {
     loadFile();
   }
-  else if (isOperation(OP_WRITE))// && loaded_)
+  else if (isOperation(OP_WRITE)) // && loaded_)
   {
     saveFile();
   }
@@ -61,7 +61,7 @@ void SlpFile::serializeObject(void)
 void SlpFile::loadFile()
 {
   version = readString(4);
-  if (version[3] != 'P')//4.2P
+  if (version[3] != 'P') //4.2P
   {
     num_frames_ = read<uint16_t>();
     properties_ = read<uint16_t>();
@@ -89,8 +89,8 @@ void SlpFile::loadFile()
     {
       std::vector<uint8_t> input(std::istreambuf_iterator<char>(*getIStream()), {});
       int32_t size = static_cast<int32_t>(input.size());
-      unpack_count = LZ4_decompress_safe(reinterpret_cast<const char *>(input.data()),
-        slp_data_ptr, size, original_size);
+      unpack_count =
+        LZ4_decompress_safe(reinterpret_cast<const char *>(input.data()), slp_data_ptr, size, original_size);
     }
     // Set the stream
     if (unpack_count == original_size)
@@ -189,7 +189,9 @@ void SlpFile::loadAndRelease(const char *fileName)
 void SlpFile::unload(void)
 {
   if (!loaded_)
+  {
     log.warn("Trying to unload a not loaded slpfile!");
+  }
 
   frames_.clear();
   num_frames_ = 0;

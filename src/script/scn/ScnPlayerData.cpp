@@ -42,15 +42,21 @@ void ScnMainPlayerData::serializeObject(void)
   serializePlayerDataVersion();
   if (scn_plr_data_ver > 1.13f)
   {
-    for (unsigned int i=0; i<16; ++i)
+    for (unsigned int i = 0; i < 16; ++i)
+    {
       serialize(playerNames[i], 256); // 1.14 <-- this is read much later in AoE 1
+    }
     if (scn_plr_data_ver > 1.15f)
+    {
       serialize<int32_t>(playerNamesStringTable, 16);
+    }
     CombinedResources::playerInfo = true;
     serializeSub<CombinedResources>(resourcesPlusPlayerInfo, 16);
   }
   if (scn_plr_data_ver > 1.06f)
+  {
     serialize<uint8_t>(conquestVictory);
+  }
   serialize<ISerializable>(unknownData);
   serializeSizedString<uint16_t>(originalFileName, false);
 
@@ -63,7 +69,9 @@ void ScnMainPlayerData::serializeObject(void)
     serialize<int32_t>(historyStringTable);
 
     if (scn_plr_data_ver > 1.21f)
+    {
       serialize<int32_t>(scoutsStringTable);
+    }
   }
 
   serializeSizedString<uint16_t>(instructions, false);
@@ -75,7 +83,9 @@ void ScnMainPlayerData::serializeObject(void)
     serializeSizedString<uint16_t>(history, false);
 
     if (scn_plr_data_ver > 1.21f)
+    {
       serializeSizedString<uint16_t>(scouts, false);
+    }
   }
 
   if (scn_plr_data_ver < 1.03f)
@@ -89,25 +99,37 @@ void ScnMainPlayerData::serializeObject(void)
   serializeSizedString<uint16_t>(victoryCinematicFilename, false);
   serializeSizedString<uint16_t>(lossCinematicFilename, false);
   if (scn_plr_data_ver > 1.08f)
+  {
     serializeSizedString<uint16_t>(backgroundFilename, false);
+  }
   if (scn_plr_data_ver > 1.0f)
+  {
     serializeBitmap();
+  }
 
   serializeSizedStrings<uint16_t>(aiNames, 16, false);
   serializeSizedStrings<uint16_t>(cityNames, 16, false);
   if (scn_plr_data_ver > 1.07f)
+  {
     serializeSizedStrings<uint16_t>(personalityNames, 16, false);
+  }
   serializeSub(aiFiles, 16);
   if (scn_plr_data_ver > 1.1f)
+  {
     serialize<uint8_t>(aiTypes, 16);
+  }
   if (scn_plr_data_ver > 1.01f)
+  {
     serialize<uint32_t>(separator_);
+  }
   // <- here actually switches the reading function in exe
 
   if (scn_plr_data_ver < 1.14f)
   {
-    for (unsigned int i=0; i<16; ++i)
+    for (unsigned int i = 0; i < 16; ++i)
+    {
       serialize(playerNames[i], 256);
+    }
     serializeSub<CombinedResources>(resourcesPlusPlayerInfo, 16);
   }
   else
@@ -116,16 +138,22 @@ void ScnMainPlayerData::serializeObject(void)
     serializeSub<CombinedResources>(resourcesPlusPlayerInfo, 16);
   }
   if (scn_plr_data_ver > 1.01f)
+  {
     serialize<uint32_t>(separator_);
+  }
   serialize<ISerializable>(victoryConditions);
   serialize<ISerializable>(diplomacy);
   if (scn_plr_data_ver > 1.01f)
+  {
     serialize<uint32_t>(separator_);
-  serialize<uint32_t>(alliedVictory, scn_plr_data_ver < 1.02f ? 16*16 : 16);
+  }
+  serialize<uint32_t>(alliedVictory, scn_plr_data_ver < 1.02f ? 16 * 16 : 16);
   if (scn_plr_data_ver > 1.03f)
   {
     if (scn_plr_data_ver > 1.22f)
+    {
       serialize<uint32_t>(unused1);
+    }
     serialize<ISerializable>(disables);
     if (scn_plr_data_ver > 1.04f)
     {
@@ -136,11 +164,15 @@ void ScnMainPlayerData::serializeObject(void)
         serialize<uint32_t>(allTechs);
       }
       if (scn_plr_data_ver > 1.05f)
+      {
         serialize<uint32_t>(startingAge, 16);
+      }
     }
   }
   if (scn_plr_data_ver > 1.01f)
+  {
     serialize<uint32_t>(separator_);
+  }
   if (scn_plr_data_ver > 1.18f)
   {
     serialize<int32_t>(player1CameraX);
@@ -149,7 +181,9 @@ void ScnMainPlayerData::serializeObject(void)
     {
       serialize<int32_t>(aiType);
       if (scn_plr_data_ver > 1.23f)
+      {
         serialize<uint8_t>(aiTypes, 16);
+      }
     }
   }
   // <- here actually switches the reading function in exe
@@ -166,7 +200,9 @@ CombinedResources::~CombinedResources()
 void CombinedResources::serializeObject(void)
 {
   if (playerInfo || scn_plr_data_ver < 1.14f)
+  {
     serialize<uint32_t>(state);
+  }
   if (!playerInfo || scn_plr_data_ver < 1.14f)
   {
     serialize<uint32_t>(gold);
@@ -185,7 +221,9 @@ void CombinedResources::serializeObject(void)
     serialize<uint32_t>(ore);
     serialize<uint32_t>(goods);
     if (scn_plr_data_ver > 1.23f)
+    {
       serialize<uint32_t>(goods);
+    }
   }
 }
 
@@ -227,7 +265,9 @@ void ScnMainPlayerData::serializeBitmap(void)
   serialize<int16_t>(unknown1);
 
   if (bitmapIncluded == 0)
+  {
     return;
+  }
 
   serialize<char>(&bmpHeader, 0x28);
   if (isOperation(OP_READ))
@@ -237,8 +277,12 @@ void ScnMainPlayerData::serializeBitmap(void)
     bitmap = new char[bitmapByteSize];
 
     if (bitmapByteSize > 0x28)
-      for (unsigned int i=0; i < 0x28; ++i)
+    {
+      for (unsigned int i = 0; i < 0x28; ++i)
+      {
         bitmap[i] = bmpHeader[i];
+      }
+    }
 
     char *bitmapStart = (bitmap + 0x28);
 
@@ -263,13 +307,17 @@ void AiFile::serializeObject(void)
   serializeSize<uint32_t>(aiFilenameSize, aiFilename, true);
   serializeSize<uint32_t>(cityFileSize, cityFilename, true);
   if (scn_plr_data_ver > 1.07f)
+  {
     serializeSize<uint32_t>(perFileSize, perFilename, true);
+  }
 
   // crap in exe, says these are >= 1.15
   serialize(aiFilename, aiFilenameSize);
   serialize(cityFilename, cityFileSize);
   if (scn_plr_data_ver > 1.07f)
+  {
     serialize(perFilename, perFileSize);
+  }
 }
 
 ScnVictory::ScnVictory()
@@ -309,9 +357,9 @@ ScnDiplomacy::~ScnDiplomacy()
 
 void ScnDiplomacy::serializeObject(void)
 {
-  serialize<uint32_t>(stances, 16, 16); // Diplomacy (16*16*4)
+  serialize<uint32_t>(stances, 16, 16);            // Diplomacy (16*16*4)
   serialize<uint32_t>(individualVictory, 16, 180); // Individual Victory (12*60)
-/* Individual victory conditions were eventually reformed into triggers.
+  /* Individual victory conditions were eventually reformed into triggers.
 00 +12 Quantity
 01 +16 Resource
 02 +20 Set Object
@@ -342,7 +390,9 @@ ScnDisables::~ScnDisables()
 void ScnDisables::serializeObject(void)
 {
   if (scn_plr_data_ver > 1.17f)
+  {
     serialize<uint32_t>(numDisabledTechs, 16);
+  }
   serialize<uint32_t>(disabledTechs, 16, scn_plr_data_ver < 1.04f ? 20 : scn_plr_data_ver < 1.3f ? 30 : 60);
   if (scn_plr_data_ver > 1.17f)
   {

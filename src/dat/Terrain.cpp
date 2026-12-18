@@ -23,10 +23,13 @@
 namespace genie
 {
 
-unsigned short Terrain::terrain_count_ = 0;;
+unsigned short Terrain::terrain_count_ = 0;
+;
 //------------------------------------------------------------------------------
-Terrain::Terrain() : ElevationGraphics(TILE_TYPE_COUNT),
-  TerrainUnitID(TERRAIN_UNITS_SIZE), TerrainUnitDensity(TERRAIN_UNITS_SIZE),
+Terrain::Terrain() :
+  ElevationGraphics(TILE_TYPE_COUNT),
+  TerrainUnitID(TERRAIN_UNITS_SIZE),
+  TerrainUnitDensity(TERRAIN_UNITS_SIZE),
   TerrainUnitMaskedDensity(TERRAIN_UNITS_SIZE),
   TerrainUnitCentering(TERRAIN_UNITS_SIZE)
 {
@@ -42,7 +45,9 @@ void Terrain::setGameVersion(GameVersion gv)
   ISerializable::setGameVersion(gv);
 
   if (gv != GV_CCV && gv != GV_CCV2 && gv != GV_TCV)
+  {
     Borders.resize(getTerrainCount(gv), 0);
+  }
 }
 
 //------------------------------------------------------------------------------
@@ -55,21 +60,44 @@ void Terrain::setTerrainCount(unsigned short cnt)
 unsigned short Terrain::getTerrainCount(GameVersion gv)
 {
   if (terrain_count_)
+  {
     return terrain_count_;
+  }
+
   if (gv == GV_SWGB || gv == GV_CC)
+  {
     return 55;
+  }
+
   if (gv == GV_CCV || gv == GV_CCV2 || gv == GV_TCV)
-     return 252;
+  {
+    return 252;
+  }
+
   if (gv >= GV_T2 && gv <= GV_LatestTap)
+  {
     return 96;
+  }
+
   if (gv >= GV_C8 && gv <= GV_LatestDE2)
+  {
     return 200;
+  }
+
   if (gv >= GV_C2 && gv <= GV_C7)
+  {
     return 110;
+  }
+
   if (gv == GV_Cysion)
+  {
     return 100;
+  }
+
   if (gv == GV_TC)
+  {
     return 42;
+  }
   return 32;
 }
 
@@ -77,9 +105,13 @@ unsigned short Terrain::getTerrainCount(GameVersion gv)
 unsigned short Terrain::getNameSize()
 {
   if (getGameVersion() >= GV_SWGB)
+  {
     return 17;
+  }
   else
+  {
     return 13;
+  }
 }
 
 //------------------------------------------------------------------------------
@@ -116,7 +148,9 @@ void Terrain::serializeObject(void)
   }
 
   if (gv >= GV_AoEB)
+  {
     serialize<int32_t>(SLP);
+  }
   serialize<int32_t>(ShapePtr);
   serialize<int32_t>(SoundID);
   if (gv <= GV_LatestDE2)
@@ -172,15 +206,9 @@ void Terrain::serializeObject(void)
       switch (gv)
       {
         case GV_CCV:
-        case GV_CCV2:
-          serialize<int16_t>(Borders, 55);
-          break;
-        case GV_TCV:
-          serialize<int16_t>(Borders, 42);
-          break;
-        default:
-          serialize<int16_t>(Borders, getTerrainCount(gv));
-          break;
+        case GV_CCV2: serialize<int16_t>(Borders, 55); break;
+        case GV_TCV:  serialize<int16_t>(Borders, 42); break;
+        default:      serialize<int16_t>(Borders, getTerrainCount(gv)); break;
       }
     }
     else
@@ -194,7 +222,9 @@ void Terrain::serializeObject(void)
   serialize<int16_t>(NumberOfTerrainUnitsUsed);
 
   if (gv < GV_SWGB)
+  {
     serialize<int16_t>(Phantom);
+  }
 }
 
 }

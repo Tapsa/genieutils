@@ -17,7 +17,6 @@
     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-
 #include "genie/resource/PalFile.h"
 
 #include <iostream>
@@ -30,7 +29,7 @@
 namespace genie
 {
 
-Logger& PalFile::log = Logger::getLogger("genie.PalFile");
+Logger &PalFile::log = Logger::getLogger("genie.PalFile");
 
 //------------------------------------------------------------------------------
 PalFile::PalFile()
@@ -43,7 +42,7 @@ PalFile::~PalFile()
 }
 
 //------------------------------------------------------------------------------
-Color& PalFile::operator[](uint16_t index)
+Color &PalFile::operator[](uint16_t index)
 {
   /*
   if (index < 0 || index >= num_colors_)
@@ -100,7 +99,9 @@ void PalFile::serializeObject(void)
     *istr >> header;
 
     if (header.compare(getHeader2()) != 0)
+    {
       log.warn("Different header2 in PalFile");
+    }
 
     *istr >> num_colors_;
 
@@ -142,7 +143,10 @@ void PalFile::serializeObject(void)
       {
         colors_.push_back(color);
       }
-      else break;
+      else
+      {
+        break;
+      }
     }
   }
   else
@@ -155,11 +159,13 @@ void PalFile::serializeObject(void)
     *ostr << getHeader2() << CR_LF;
 
     if (colors_.size() > 256)
+    {
       log.error("Too much colors (>256)");
+    }
 
     *ostr << colors_.size() << CR_LF;
 
-    for (uint32_t i=0; i< colors_.size(); i++)
+    for (uint32_t i = 0; i < colors_.size(); i++)
     {
       *ostr << (int)colors_[i].r << " ";
       *ostr << (int)colors_[i].g << " ";
@@ -172,10 +178,14 @@ void PalFile::serializeObject(void)
 size_t PalFile::numOfChars(uint8_t number)
 {
   if (number < 10)
+  {
     return 1;
+  }
 
   if (number < 100)
+  {
     return 2;
+  }
 
   return 3;
 }
@@ -191,11 +201,13 @@ size_t PalFile::objectSize(void)
   size += getHeader2().size() + CL_LF_SIZE;
 
   if (colors_.size() > 256)
+  {
     log.error("Too much colors (>256)");
+  }
 
   size += numOfChars(static_cast<uint8_t>(colors_.size())) + CL_LF_SIZE;
 
-  for (uint32_t i=0; i < colors_.size(); i++)
+  for (uint32_t i = 0; i < colors_.size(); i++)
   {
     size += numOfChars(colors_[i].r);
     size += numOfChars(colors_[i].g);

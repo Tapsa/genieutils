@@ -34,12 +34,12 @@ class Logger
 public:
   enum LogLevel
   {
-    L_INFO    = 0, // Informational messages that highlight the process
-    L_DEBUG   = 1, // Messages that are most useful for debugging
+    L_INFO = 0,    // Informational messages that highlight the process
+    L_DEBUG = 1,   // Messages that are most useful for debugging
     L_WARNING = 2, // Messages that designate potential harmful situations
-    L_ERROR   = 3, // Malfunctions which allows the application to continue
-    L_FATAL   = 4, // Malfunctions that break the application
-    L_OFF     = 5  // No messages at all
+    L_ERROR = 3,   // Malfunctions which allows the application to continue
+    L_FATAL = 4,   // Malfunctions that break the application
+    L_OFF = 5      // No messages at all
   };
 
   //----------------------------------------------------------------------------
@@ -47,7 +47,7 @@ public:
   ///
   /// @return root logger
   //
-  static Logger& getRootLogger(void);
+  static Logger &getRootLogger(void);
 
   //----------------------------------------------------------------------------
   /// Returns specific logger that prints additionally its name before log info
@@ -55,7 +55,7 @@ public:
   ///
   /// @return specific logger
   //
-  static Logger& getLogger(std::string name);
+  static Logger &getLogger(std::string name);
 
   //----------------------------------------------------------------------------
   /// Set the overall loglevel to print. All lower log levels will be shown.
@@ -66,7 +66,7 @@ public:
   //
   static void setLogLevel(LogLevel loglevel);
 
-  static std::ostream* getGlobalOutputStream(void);
+  static std::ostream *getGlobalOutputStream(void);
   static void setGlobalOutputStream(std::ostream &ostream);
 
   //----------------------------------------------------------------------------
@@ -122,7 +122,6 @@ private:
 
 private:
   static LogLevel LOG_LEVEL;
-
 };
 
 }

@@ -49,17 +49,17 @@ inline void decodeDxt1Block(const uint8_t block[8], uint8_t out[64])
   if (c0 > c1)
   {
     colors[2] = ((2 * (colors[0] & 0xFF) + (colors[1] & 0xFF) + 1) / 3) |
-                (((2 * ((colors[0] >> 8) & 0xFF) + ((colors[1] >> 8) & 0xFF) + 1) / 3) << 8) |
-                (((2 * ((colors[0] >> 16) & 0xFF) + ((colors[1] >> 16) & 0xFF) + 1) / 3) << 16) | 0xFF000000;
+      (((2 * ((colors[0] >> 8) & 0xFF) + ((colors[1] >> 8) & 0xFF) + 1) / 3) << 8) |
+      (((2 * ((colors[0] >> 16) & 0xFF) + ((colors[1] >> 16) & 0xFF) + 1) / 3) << 16) | 0xFF000000;
     colors[3] = (((colors[0] & 0xFF) + 2 * (colors[1] & 0xFF) + 1) / 3) |
-                ((((colors[0] >> 8) & 0xFF) + 2 * ((colors[1] >> 8) & 0xFF) + 1) / 3 << 8) |
-                ((((colors[0] >> 16) & 0xFF) + 2 * ((colors[1] >> 16) & 0xFF) + 1) / 3 << 16) | 0xFF000000;
+      ((((colors[0] >> 8) & 0xFF) + 2 * ((colors[1] >> 8) & 0xFF) + 1) / 3 << 8) |
+      ((((colors[0] >> 16) & 0xFF) + 2 * ((colors[1] >> 16) & 0xFF) + 1) / 3 << 16) | 0xFF000000;
   }
   else
   {
     colors[2] = (((colors[0] & 0xFF) + (colors[1] & 0xFF)) / 2) |
-                ((((colors[0] >> 8) & 0xFF) + ((colors[1] >> 8) & 0xFF)) / 2 << 8) |
-                ((((colors[0] >> 16) & 0xFF) + ((colors[1] >> 16) & 0xFF)) / 2 << 16) | 0xFF000000;
+      ((((colors[0] >> 8) & 0xFF) + ((colors[1] >> 8) & 0xFF)) / 2 << 8) |
+      ((((colors[0] >> 16) & 0xFF) + ((colors[1] >> 16) & 0xFF)) / 2 << 16) | 0xFF000000;
     colors[3] = 0; // transparent
   }
 

@@ -45,12 +45,16 @@ void TechTree::setGameVersion(GameVersion gv)
 }
 
 //------------------------------------------------------------------------------
-unsigned short TechTree::getCount()//GameVersion gv) // used before 10.84 (GV_AoKB)
+unsigned short TechTree::getCount() //GameVersion gv) // used before 10.84 (GV_AoKB)
 {
   if (false) // 10.38 - <10.84
+  {
     return 100;
+  }
   else
+  {
     return 40;
+  }
 }
 
 //------------------------------------------------------------------------------
@@ -77,7 +81,9 @@ void TechTree::serializeObject(void)
   }
 
   if (getGameVersion() == GV_CCV2)
+  {
     serializeSize<int16_t>(research_count, ResearchConnections.size());
+  }
   else
   {
     uint8_t tbc = 0;
@@ -116,11 +122,17 @@ void TechTreeAge::setGameVersion(GameVersion gv)
 unsigned short TechTreeAge::getZoneCount()
 {
   if (getGameVersion() >= GV_SWGB)
+  {
     return 20;
+  }
   else if (getGameVersion() >= GV_AoKB) // 10.38
+  {
     return 10;
+  }
   else
+  {
     return 3;
+  }
 }
 
 //------------------------------------------------------------------------------
@@ -131,7 +143,7 @@ void TechTreeAge::serializeObject(void)
 
   // All of these need rework. Used + actual? Fix actual!
   uint8_t count;
-  if (getGameVersion() < GV_AoKB)// < 10.84
+  if (getGameVersion() < GV_AoKB) // < 10.84
   {
     serialize<uint8_t>(count);
     serialize<int32_t>(Buildings, TechTree::getCount());
@@ -179,8 +191,7 @@ void TechTreeAge::serializeObject(void)
 }
 
 //------------------------------------------------------------------------------
-BuildingConnection::BuildingConnection() : UnitsTechsTotal(AGES),
-  UnitsTechsFirst(AGES)
+BuildingConnection::BuildingConnection() : UnitsTechsTotal(AGES), UnitsTechsFirst(AGES)
 {
 }
 
@@ -202,7 +213,7 @@ void BuildingConnection::serializeObject(void)
   serialize<uint8_t>(Status);
 
   uint8_t count;
-  if (getGameVersion() < GV_AoKB)// < 10.84
+  if (getGameVersion() < GV_AoKB) // < 10.84
   {
     serialize<uint8_t>(count);
     serialize<int32_t>(Buildings, TechTree::getCount());
@@ -244,8 +255,8 @@ void BuildingConnection::serializeObject(void)
     serialize<uint8_t>(LocationInAge);
     serialize<uint8_t>(UnitsTechsTotal, AGES);
     serialize<uint8_t>(UnitsTechsFirst, AGES); // 9.42
-    serialize<int32_t>(LineMode); // 9.51
-    serialize<int32_t>(EnablingResearch); // 9.91
+    serialize<int32_t>(LineMode);              // 9.51
+    serialize<int32_t>(EnablingResearch);      // 9.91
   }
 }
 
@@ -279,7 +290,7 @@ void UnitConnection::serializeObject(void)
     serialize<int32_t>(VerticalLine);
 
     uint8_t count;
-    if (getGameVersion() < GV_AoKB)// < 10.84
+    if (getGameVersion() < GV_AoKB) // < 10.84
     {
       serialize<uint8_t>(count);
       serialize<int32_t>(Units, TechTree::getCount());
@@ -290,9 +301,9 @@ void UnitConnection::serializeObject(void)
       serialize<int32_t>(Units, count);
     }
 
-    serialize<int32_t>(LocationInAge); // 9.46
+    serialize<int32_t>(LocationInAge);    // 9.46
     serialize<int32_t>(RequiredResearch); // 9.5
-    serialize<int32_t>(LineMode); // 9.51
+    serialize<int32_t>(LineMode);         // 9.51
     serialize<int32_t>(EnablingResearch); // 9.91
   }
 }
@@ -321,7 +332,7 @@ void ResearchConnection::serializeObject(void)
   serialize<int32_t>(UpperBuilding);
 
   uint8_t count;
-  if (getGameVersion() < GV_AoKB)// < 10.84
+  if (getGameVersion() < GV_AoKB) // < 10.84
   {
     serialize<uint8_t>(count);
     serialize<int32_t>(Buildings, TechTree::getCount());
@@ -350,7 +361,7 @@ void ResearchConnection::serializeObject(void)
   {
     serialize<int32_t>(VerticalLine);
     serialize<int32_t>(LocationInAge); // 9.46
-    serialize<int32_t>(LineMode); // 9.51
+    serialize<int32_t>(LineMode);      // 9.51
   }
 }
 

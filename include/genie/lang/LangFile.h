@@ -33,7 +33,10 @@ class PcrioError : public std::ios::failure
 {
 public:
   explicit PcrioError(int error);
-  int getError(void) const { return error_; }
+  int getError(void) const
+  {
+    return error_;
+  }
 
   static void check(int error);
 
@@ -53,10 +56,10 @@ class LangFile : public IFile
 
 public:
   LangFile();
-  virtual ~LangFile();
+  ~LangFile() override;
 
-  virtual void load(const char *fileName);
-  virtual void saveAs(const char *fileName);
+  void load(const char *fileName) override;
+  void saveAs(const char *fileName) override;
 
   // get/set strings in default_charset (utf-8)
   std::string getString(unsigned int id);
@@ -67,13 +70,13 @@ public:
   void setDefaultCharset(const char *charset);
 
 protected:
+  void unload(void) override;
 
-  virtual void unload(void);
-
-  virtual void serializeObject(void) {}
+  void serializeObject(void) override
+  {
+  }
 
 private:
-
   static Logger &log;
 
   struct pcr_file *pfile_;
@@ -84,7 +87,7 @@ private:
   static const unsigned int CONV_BUF_SIZE = 100;
   static const char *CONV_DEFAULT_CHARSET;
 
-  std::string systemDefaultCharset_;  // all strings will be converted from/to this charset
+  std::string systemDefaultCharset_; // all strings will be converted from/to this charset
 
   iconv_t toDefaultCharsetCd_;
   iconv_t fromDefaultCharsetCd_;
@@ -95,7 +98,7 @@ private:
   /// Convert a string from codepage to utf8
   std::string convertFrom(std::string in, uint32_t codepage);
 
-  std::string convert(iconv_t cd, std::string input);//char *in_ptr, size_t in_size);
+  std::string convert(iconv_t cd, std::string input); //char *in_ptr, size_t in_size);
 };
 
 }

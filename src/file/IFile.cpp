@@ -56,7 +56,9 @@ const char *IFile::getFileName(void) const
 void IFile::load()
 {
   if (fileName_.empty())
+  {
     throw std::ios_base::failure("Load: File name not set");
+  }
 
   load(fileName_.c_str());
 }
@@ -83,10 +85,12 @@ void IFile::load(const char *fileName)
 }
 
 //------------------------------------------------------------------------------
-void IFile::save(void )
+void IFile::save(void)
 {
   if (fileName_.empty())
+  {
     throw std::ios_base::failure("Save: File name not set");
+  }
 
   saveAs(fileName_.c_str());
 }
@@ -101,15 +105,15 @@ void IFile::saveAs(const char *fileName)
   if (file.fail())
   {
     file.close();
-    throw std::ios_base::failure("Cant write to file: \"" +
-                                std::string(fileName) + "\"");
+    throw std::ios_base::failure("Cant write to file: \"" + std::string(fileName) + "\"");
   }
   else
+  {
     writeObject(file);
+  }
 
   file.close();
 }
-
 
 //------------------------------------------------------------------------------
 void IFile::unload(void)

@@ -41,7 +41,9 @@ void SoundItem::setGameVersion(GameVersion gv)
 unsigned short SoundItem::getFileNameSize()
 {
   if (getGameVersion() < GV_SWGB)
+  {
     return 13;
+  }
   return 27;
 }
 

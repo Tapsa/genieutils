@@ -31,7 +31,8 @@ namespace genie
 {
 
 Logger &SlpFrame::log = Logger::getLogger("genie.SlpFrame");
-const char* CNT_SETS[] = {"CNT_LEFT", "CNT_SAME", "CNT_DIFF", "CNT_TRANSPARENT", "CNT_FEATHERING", "CNT_PLAYER", "CNT_SHIELD", "CNT_PC_OUTLINE", "CNT_SHADOW"};
+const char *CNT_SETS[] = {"CNT_LEFT", "CNT_SAME", "CNT_DIFF", "CNT_TRANSPARENT", "CNT_FEATHERING", "CNT_PLAYER",
+  "CNT_SHIELD", "CNT_PC_OUTLINE", "CNT_SHADOW"};
 
 //------------------------------------------------------------------------------
 SlpFrame::SlpFrame()
@@ -80,7 +81,10 @@ void SlpFrame::setSize(const uint32_t width, const uint32_t height)
 
 void SlpFrame::enlarge(const uint32_t width, const uint32_t height, const int32_t offset_x, const int32_t offset_y)
 {
-  if(width_ > width && height_ > height) return;
+  if (width_ > width && height_ > height)
+  {
+    return;
+  }
 
   if (is32bit())
   {
@@ -92,9 +96,9 @@ void SlpFrame::enlarge(const uint32_t width, const uint32_t height, const int32_
     std::vector<uint8_t> new_pixel_indexes(width * height, 0);
     std::vector<uint8_t> new_alpha_channel(width * height, 0);
     // If offsets are negative, the old pixels are lost. Care to fix?
-    for(size_t r = 0, row = offset_y; r < height_ && row < height; ++r, ++row)
+    for (size_t r = 0, row = offset_y; r < height_ && row < height; ++r, ++row)
     {
-      for(size_t c = 0, col = offset_x; c < width_ && col < width; ++c, ++col)
+      for (size_t c = 0, col = offset_x; c < width_ && col < width; ++c, ++col)
       {
         new_pixel_indexes[row * width + col] = img_data.pixel_indexes[r * width_ + c];
         new_alpha_channel[row * width + col] = img_data.alpha_channel[r * width_ + c];
@@ -105,22 +109,22 @@ void SlpFrame::enlarge(const uint32_t width, const uint32_t height, const int32_
   }
 
   // You better not crop the frame.
-  for(XY16 &xy: img_data.shadow_mask)
+  for (XY16 &xy : img_data.shadow_mask)
   {
     xy.x += offset_x;
     xy.y += offset_y;
   }
-  for(XY16 &xy: img_data.shield_mask)
+  for (XY16 &xy : img_data.shield_mask)
   {
     xy.x += offset_x;
     xy.y += offset_y;
   }
-  for(XY16 &xy: img_data.outline_pc_mask)
+  for (XY16 &xy : img_data.outline_pc_mask)
   {
     xy.x += offset_x;
     xy.y += offset_y;
   }
-  for(Color8XY16 &xy: img_data.player_color_mask)
+  for (Color8XY16 &xy : img_data.player_color_mask)
   {
     xy.x += offset_x;
     xy.y += offset_y;
@@ -134,29 +138,29 @@ void SlpFrame::enlarge(const uint32_t width, const uint32_t height, const int32_
 
 void SlpFrame::enlargeForMerge(const SlpFrame &frame, int32_t &os_x, int32_t &os_y)
 {
-  const int32_t hsdx = frame.hotspot_x_ - hotspot_x_, hsdy = frame.hotspot_y_ - hotspot_y_,
-    hsrdx = int32_t(frame.getWidth()) - frame.hotspot_x_ - (int32_t(width_) - hotspot_x_),
-    hsrdy = int32_t(frame.getHeight()) - frame.hotspot_y_ - (int32_t(height_) - hotspot_y_);
+  const int32_t hsdx = frame.hotspot_x_ - hotspot_x_, hsdy = frame.hotspot_y_ - hotspot_y_;
+  const int32_t hsrdx = int32_t(frame.getWidth()) - frame.hotspot_x_ - (int32_t(width_) - hotspot_x_);
+  const int32_t hsrdy = int32_t(frame.getHeight()) - frame.hotspot_y_ - (int32_t(height_) - hotspot_y_);
   uint32_t width = width_, height = height_;
   int32_t offset_x = 0, offset_y = 0;
-  if(uint32_t(hsdx) < width_)
+  if (uint32_t(hsdx) < width_)
   {
     // Add space to left side.
     offset_x = hsdx;
     width += hsdx;
   }
-  if(uint32_t(hsdy) < height_)
+  if (uint32_t(hsdy) < height_)
   {
     // Add space to top side.
     offset_y = hsdy;
     height += hsdy;
   }
-  if(uint32_t(hsrdx) < width_)
+  if (uint32_t(hsrdx) < width_)
   {
     // Add space to right side.
     width += hsrdx;
   }
-  if(uint32_t(hsrdy) < height_)
+  if (uint32_t(hsrdy) < height_)
   {
     // Add space to bottom side.
     height += hsrdy;
@@ -205,17 +209,21 @@ void SlpFrame::buildSaveData(std::ostream &ostr, uint32_t &slp_offset, SlpSaveDa
   uint32_t outline_pc_slot = 0;
   uint32_t transparent_slot = 0;
   // Ensure that all 8-bit masks get saved.
-  for(XY16 const &pixel: img_data.outline_pc_mask)
+  for (XY16 const &pixel : img_data.outline_pc_mask)
+  {
     img_data.alpha_channel[pixel.y * width_ + pixel.x] = 255;
-  for(XY16 const &pixel: img_data.shield_mask)
+  }
+  for (XY16 const &pixel : img_data.shield_mask)
+  {
     img_data.alpha_channel[pixel.y * width_ + pixel.x] = 255;
+  }
   {
     std::vector<XY16> new_shadow_mask;
     new_shadow_mask.reserve(img_data.shadow_mask.size());
-    for(XY16 const &pixel: img_data.shadow_mask)
+    for (XY16 const &pixel : img_data.shadow_mask)
     {
       size_t loc = pixel.y * width_ + pixel.x;
-      if(img_data.alpha_channel[loc] == 0)
+      if (img_data.alpha_channel[loc] == 0)
       {
         new_shadow_mask.emplace_back(pixel);
         img_data.alpha_channel[loc] = 255;
@@ -235,8 +243,13 @@ void SlpFrame::buildSaveData(std::ostream &ostr, uint32_t &slp_offset, SlpSaveDa
       for (uint32_t col = 0; col < width_; ++col)
       {
         if (img_data.bgra_channels[row * width_ + col] == 0)
+        {
           ++save_data.left_edges[row];
-        else break;
+        }
+        else
+        {
+          break;
+        }
       }
     }
     else
@@ -244,8 +257,13 @@ void SlpFrame::buildSaveData(std::ostream &ostr, uint32_t &slp_offset, SlpSaveDa
       for (uint32_t col = 0; col < width_; ++col)
       {
         if (img_data.alpha_channel[row * width_ + col] == 0)
+        {
           ++save_data.left_edges[row];
-        else break;
+        }
+        else
+        {
+          break;
+        }
       }
     }
     // Fully transparent row
@@ -268,8 +286,8 @@ void SlpFrame::buildSaveData(std::ostream &ostr, uint32_t &slp_offset, SlpSaveDa
 
       if (player_color_slot < img_data.player_color_mask.size())
       {
-        if (img_data.player_color_mask[player_color_slot].x == col
-          && img_data.player_color_mask[player_color_slot].y == row)
+        if (img_data.player_color_mask[player_color_slot].x == col &&
+          img_data.player_color_mask[player_color_slot].y == row)
         {
           count_type = CNT_PLAYER;
           ++player_color_slot;
@@ -278,8 +296,7 @@ void SlpFrame::buildSaveData(std::ostream &ostr, uint32_t &slp_offset, SlpSaveDa
       }
       if (outline_pc_slot < img_data.outline_pc_mask.size())
       {
-        if (img_data.outline_pc_mask[outline_pc_slot].x == col
-          && img_data.outline_pc_mask[outline_pc_slot].y == row)
+        if (img_data.outline_pc_mask[outline_pc_slot].x == col && img_data.outline_pc_mask[outline_pc_slot].y == row)
         {
           count_type = CNT_PC_OUTLINE;
           ++outline_pc_slot;
@@ -288,8 +305,7 @@ void SlpFrame::buildSaveData(std::ostream &ostr, uint32_t &slp_offset, SlpSaveDa
       }
       if (shield_slot < img_data.shield_mask.size())
       {
-        if (img_data.shield_mask[shield_slot].x == col
-          && img_data.shield_mask[shield_slot].y == row)
+        if (img_data.shield_mask[shield_slot].x == col && img_data.shield_mask[shield_slot].y == row)
         {
           count_type = CNT_SHIELD;
           ++shield_slot;
@@ -298,8 +314,7 @@ void SlpFrame::buildSaveData(std::ostream &ostr, uint32_t &slp_offset, SlpSaveDa
       }
       if (shadow_slot < img_data.shadow_mask.size())
       {
-        if (img_data.shadow_mask[shadow_slot].x == col
-          && img_data.shadow_mask[shadow_slot].y == row)
+        if (img_data.shadow_mask[shadow_slot].x == col && img_data.shadow_mask[shadow_slot].y == row)
         {
           count_type = CNT_SHADOW;
           ++shadow_slot;
@@ -311,8 +326,8 @@ void SlpFrame::buildSaveData(std::ostream &ostr, uint32_t &slp_offset, SlpSaveDa
         bgra = img_data.bgra_channels[row * width_ + col];
         if (transparent_slot < img_data.transparency_mask.size())
         {
-          if (img_data.transparency_mask[transparent_slot].x == col
-            && img_data.transparency_mask[transparent_slot].y == row)
+          if (img_data.transparency_mask[transparent_slot].x == col &&
+            img_data.transparency_mask[transparent_slot].y == row)
           {
             count_type = CNT_FEATHERING;
             ++transparent_slot;
@@ -333,15 +348,14 @@ void SlpFrame::buildSaveData(std::ostream &ostr, uint32_t &slp_offset, SlpSaveDa
         goto KEEP_COLOR;
       }
 
-COUNT_SWITCH:
+    COUNT_SWITCH:
       color_index = 0x100;
-KEEP_COLOR:
+    KEEP_COLOR:
       if (old_count != count_type)
       {
         switch (old_count)
         {
-          case CNT_LEFT:
-            break;
+          case CNT_LEFT: break;
           case CNT_DIFF:
             if (count_type == CNT_SAME)
             {
@@ -378,7 +392,8 @@ KEEP_COLOR:
   }
 #ifndef NDEBUG
   std::chrono::time_point<std::chrono::system_clock> endTime = std::chrono::system_clock::now();
-  log.debug("Frame (%u bytes) encoding took [%u] milliseconds", slp_offset - outline_table_offset_, std::chrono::duration_cast<std::chrono::milliseconds>(endTime - startTime).count());
+  log.debug("Frame (%u bytes) encoding took [%u] milliseconds", slp_offset - outline_table_offset_,
+    std::chrono::duration_cast<std::chrono::milliseconds>(endTime - startTime).count());
 #endif
 }
 
@@ -402,7 +417,7 @@ void SlpFrame::serializeHeader(void)
   serialize<int32_t>(hotspot_x_);
   serialize<int32_t>(hotspot_y_);
 
-/*#ifndef NDEBUG
+  /*#ifndef NDEBUG
   log.debug("Frame header [%u], [%u], [%u], [%u], [%u], [%u], [%d], [%d], ",
     cmd_table_offset_, outline_table_offset_, palette_offset_, properties_,
     width_, height_, hotspot_x, hotspot_y);
@@ -463,7 +478,7 @@ size_t SlpFrame::load(uint16_t properties)
   {
     istr.seekg(slp_file_pos_ + std::streampos(palette_offset_));
     img_data.palette.resize(read<uint32_t>());
-    for (Color &rgba: img_data.palette)
+    for (Color &rgba : img_data.palette)
     {
       rgba.r = read<uint8_t>();
       rgba.g = read<uint8_t>();
@@ -472,145 +487,164 @@ size_t SlpFrame::load(uint16_t properties)
   }
 
   if (integrity != 0x8000) // At least one visible row.
-  // Each row has its commands, 0x0F signals the end of a rows commands.
-  for (uint32_t row = 0; row < height_; ++row)
   {
-    istr.seekg(slp_file_pos_ + std::streampos(cmd_offsets[row]));
-    assert(!istr.eof());
-    // Transparent rows apparently read one byte anyway. NO THEY DO NOT! Ignore and use seekg()
-    if (0x8000 == left_edges[row] || 0x8000 == right_edges[row]) // Remember signedness!
+    // Each row has its commands, 0x0F signals the end of a rows commands.
+    for (uint32_t row = 0; row < height_; ++row)
     {
-      continue; // Pretend it does not exist.
-    }
-    uint32_t pix_pos = left_edges[row]; //pos where to start putting pixels
-
-    uint8_t data = 0;
-    while (true)
-    {
-      data = read<uint8_t>();
-
-      if (data == 0x0F) break;
-
-      uint8_t cmd = data & 0x0F;
-      uint8_t sub = data & 0xF0;
-
-      uint32_t pix_cnt = 0;
-
-      switch (cmd) //0x00
+      istr.seekg(slp_file_pos_ + std::streampos(cmd_offsets[row]));
+      assert(!istr.eof());
+      // Transparent rows apparently read one byte anyway. NO THEY DO NOT! Ignore and use seekg()
+      if (0x8000 == left_edges[row] || 0x8000 == right_edges[row]) // Remember signedness!
       {
-        case 0x0: // Lesser block copy
-        case 0x4:
-        case 0x8:
-        case 0xC:
-          pix_cnt = (data & 0xFC) >> 2;
-          if (is32bit())
-            readPixelsToImage32(row, pix_pos, pix_cnt);
-          else
-            readPixelsToImage(row, pix_pos, pix_cnt);
+        continue; // Pretend it does not exist.
+      }
+      uint32_t pix_pos = left_edges[row]; //pos where to start putting pixels
+
+      uint8_t data = 0;
+      while (true)
+      {
+        data = read<uint8_t>();
+
+        if (data == 0x0F)
+        {
           break;
+        }
 
-        case 0x1: // Lesser skip (making pixels transparent)
-        case 0x5:
-        case 0x9:
-        case 0xD:
-          pix_cnt = (data & 0xFC) >> 2;
-          pix_pos += pix_cnt;
-          break;
+        uint8_t cmd = data & 0x0F;
+        uint8_t sub = data & 0xF0;
 
-        case 0x2: // Greater block copy
-          pix_cnt = (sub << 4) + read<uint8_t>();
-          if (is32bit())
-            readPixelsToImage32(row, pix_pos, pix_cnt);
-          else
-            readPixelsToImage(row, pix_pos, pix_cnt);
-          break;
+        uint32_t pix_cnt = 0;
 
-        case 0x3: // Greater skip
-          pix_cnt = (sub << 4) + read<uint8_t>();
-          pix_pos += pix_cnt;
-          break;
+        switch (cmd) //0x00
+        {
+          case 0x0: // Lesser block copy
+          case 0x4:
+          case 0x8:
+          case 0xC:
+            pix_cnt = (data & 0xFC) >> 2;
+            if (is32bit())
+            {
+              readPixelsToImage32(row, pix_pos, pix_cnt);
+            }
+            else
+            {
+              readPixelsToImage(row, pix_pos, pix_cnt);
+            }
+            break;
 
-        case 0x6: // Copy and transform (player color)
-          pix_cnt = getPixelCountFromData(data);
-          if (is32bit())
-            readPixelsToImage32(row, pix_pos, pix_cnt, 1);
-          else
-            readPixelsToImage(row, pix_pos, pix_cnt, true);
-          break;
+          case 0x1: // Lesser skip (making pixels transparent)
+          case 0x5:
+          case 0x9:
+          case 0xD:
+            pix_cnt = (data & 0xFC) >> 2;
+            pix_pos += pix_cnt;
+            break;
 
-        case 0x7: // Run of plain color
-          pix_cnt = getPixelCountFromData(data);
-          if (is32bit())
-            setPixelsToColor32(row, pix_pos, pix_cnt);
-          else
-            setPixelsToColor(row, pix_pos, pix_cnt);
-          break;
+          case 0x2: // Greater block copy
+            pix_cnt = (sub << 4) + read<uint8_t>();
+            if (is32bit())
+            {
+              readPixelsToImage32(row, pix_pos, pix_cnt);
+            }
+            else
+            {
+              readPixelsToImage(row, pix_pos, pix_cnt);
+            }
+            break;
 
-        case 0xA: // Transform block (player color)
-          pix_cnt = getPixelCountFromData(data);
-          if (is32bit())
-            setPixelsToColor32(row, pix_pos, pix_cnt, true);
-          else
-            setPixelsToColor(row, pix_pos, pix_cnt, true);
-          break;
+          case 0x3: // Greater skip
+            pix_cnt = (sub << 4) + read<uint8_t>();
+            pix_pos += pix_cnt;
+            break;
 
-        case 0xB: // Shadow pixels
-          pix_cnt = getPixelCountFromData(data);
-          setPixelsToShadow(row, pix_pos, pix_cnt);
-          break;
+          case 0x6: // Copy and transform (player color)
+            pix_cnt = getPixelCountFromData(data);
+            if (is32bit())
+            {
+              readPixelsToImage32(row, pix_pos, pix_cnt, 1);
+            }
+            else
+            {
+              readPixelsToImage(row, pix_pos, pix_cnt, true);
+            }
+            break;
 
-        case 0xE: // Extended commands
-          switch (data)
-          {
-            case 0x0E: // Forward draw
-            case 0x1E: // Reverse draw
-              log.error("Cmd [%X] is obsolete", data);
-              return purge();
+          case 0x7: // Run of plain color
+            pix_cnt = getPixelCountFromData(data);
+            if (is32bit())
+            {
+              setPixelsToColor32(row, pix_pos, pix_cnt);
+            }
+            else
+            {
+              setPixelsToColor(row, pix_pos, pix_cnt);
+            }
+            break;
 
-            case 0x2E: // Normal transform
-            case 0x3E: // Alternative transform
-              log.error("Cmd [%X] is obsolete", data);
-              return purge();
+          case 0xA: // Transform block (player color)
+            pix_cnt = getPixelCountFromData(data);
+            if (is32bit())
+            {
+              setPixelsToColor32(row, pix_pos, pix_cnt, true);
+            }
+            else
+            {
+              setPixelsToColor(row, pix_pos, pix_cnt, true);
+            }
+            break;
 
-            case 0x4E:
-              setPixelsToPcOutline(row, pix_pos, 1);
-              break;
-            case 0x6E:
-              setPixelsToShield(row, pix_pos, 1);
-              break;
+          case 0xB: // Shadow pixels
+            pix_cnt = getPixelCountFromData(data);
+            setPixelsToShadow(row, pix_pos, pix_cnt);
+            break;
 
-            case 0x5E:
-              pix_cnt = read<uint8_t>();
-              setPixelsToPcOutline(row, pix_pos, pix_cnt);
-              break;
-            case 0x7E:
-              pix_cnt = read<uint8_t>();
-              setPixelsToShield(row, pix_pos, pix_cnt);
-              break;
+          case 0xE: // Extended commands
+            switch (data)
+            {
+              case 0x0E: // Forward draw
+              case 0x1E: // Reverse draw
+                log.error("Cmd [%X] is obsolete", data);
+                return purge();
 
-            case 0x8E: // Dither
-              log.error("Cmd [%X] not implemented", data);
-              return purge();
+              case 0x2E: // Normal transform
+              case 0x3E: // Alternative transform
+                log.error("Cmd [%X] is obsolete", data);
+                return purge();
 
-            case 0x9E: // Premultiplied alpha
-            case 0xAE: // Original alpha
-              pix_cnt = read<uint8_t>();
-              if (is32bit())
-              {
-                readPixelsToImage32(row, pix_pos, pix_cnt, 2);
+              case 0x4E: setPixelsToPcOutline(row, pix_pos, 1); break;
+              case 0x6E: setPixelsToShield(row, pix_pos, 1); break;
+
+              case 0x5E:
+                pix_cnt = read<uint8_t>();
+                setPixelsToPcOutline(row, pix_pos, pix_cnt);
                 break;
-              }
+              case 0x7E:
+                pix_cnt = read<uint8_t>();
+                setPixelsToShield(row, pix_pos, pix_cnt);
+                break;
 
-            default:
-              log.error("Cmd [%X] is unknown", data);
-              return purge();
-          }
-          break;
+              case 0x8E: // Dither
+                log.error("Cmd [%X] not implemented", data);
+                return purge();
 
-        default:
-          log.error("Unknown cmd [%X]", data);
-          std::cerr << "SlpFrame: Unknown cmd at " << std::hex << std::endl;
-          return purge();
+              case 0x9E: // Premultiplied alpha
+              case 0xAE: // Original alpha
+                pix_cnt = read<uint8_t>();
+                if (is32bit())
+                {
+                  readPixelsToImage32(row, pix_pos, pix_cnt, 2);
+                  break;
+                }
+
+              default: log.error("Cmd [%X] is unknown", data); return purge();
+            }
+            break;
+
+          default:
+            log.error("Unknown cmd [%X]", data);
+            std::cerr << "SlpFrame: Unknown cmd at " << std::hex << std::endl;
+            return purge();
+        }
       }
     }
   }
@@ -633,9 +667,8 @@ size_t SlpFrame::load(uint16_t properties)
   size_t special_memory = img_data.special_shadow_mask.capacity() * sizeof(Color8XY16);
   size_t palette_memory = img_data.palette.capacity() * sizeof(genie::Color);
 
-  return sizeof(SlpFrame) + pixel_memory + alpha_memory + bgra_memory +
-    shadow_memory + shield_memory + outline_memory + transparency_memory +
-    player_memory + special_memory + palette_memory;
+  return sizeof(SlpFrame) + pixel_memory + alpha_memory + bgra_memory + shadow_memory + shield_memory + outline_memory +
+    transparency_memory + player_memory + special_memory + palette_memory;
 }
 
 //------------------------------------------------------------------------------
@@ -668,66 +701,71 @@ size_t SlpFrame::loadSpecialShadow(void)
   assert(properties != 0x78);
 
   if (integrity != 0x8000) // At least one visible row.
-  // Each row has its commands, 0x0F signals the end of a rows commands.
-  for (uint32_t row = 0; row < shadow_height_; ++row)
   {
-    istr.seekg(slp_file_pos_ + std::streampos(cmd_offsets[row]));
-    assert(!istr.eof());
-    if (0x8000 == left_edges[row] || 0x8000 == right_edges[row])
+    // Each row has its commands, 0x0F signals the end of a rows commands.
+    for (uint32_t row = 0; row < shadow_height_; ++row)
     {
-      continue; // Pretend it does not exist.
-    }
-    uint32_t pix_pos = left_edges[row]; //pos where to start putting pixels
-
-    uint8_t data = 0;
-    while (pix_pos < shadow_width_)
-    {
-      data = read<uint8_t>();
-
-      if (data == 15) break;
-
-      uint8_t cmd = data & 15;
-      uint8_t sub = data & 240;
-      uint32_t pix_cnt = 0;
-
-      switch (cmd)
+      istr.seekg(slp_file_pos_ + std::streampos(cmd_offsets[row]));
+      assert(!istr.eof());
+      if (0x8000 == left_edges[row] || 0x8000 == right_edges[row])
       {
-        case 0x0: // Lesser block copy
-        case 0x4:
-        case 0x8:
-        case 0xC:
-          pix_cnt = data >> 2 & 63;
-          readPixelsToSpecialShadow(row, pix_pos, pix_cnt);
-          break;
+        continue; // Pretend it does not exist.
+      }
+      uint32_t pix_pos = left_edges[row]; //pos where to start putting pixels
 
-        case 0x1: // Lesser skip (making pixels transparent)
-        case 0x5:
-        case 0x9:
-        case 0xD:
-          pix_cnt = data >> 2 & 63;
-          pix_pos += pix_cnt;
-          break;
+      uint8_t data = 0;
+      while (pix_pos < shadow_width_)
+      {
+        data = read<uint8_t>();
 
-        case 0x2: // Greater block copy
-          pix_cnt = (sub << 4) + read<uint8_t>();
-          readPixelsToSpecialShadow(row, pix_pos, pix_cnt);
+        if (data == 15)
+        {
           break;
+        }
 
-        case 0x3: // Greater skip
-          pix_cnt = (sub << 4) + read<uint8_t>();
-          pix_pos += pix_cnt;
-          break;
+        uint8_t cmd = data & 15;
+        uint8_t sub = data & 240;
+        uint32_t pix_cnt = 0;
 
-        case 0x7: // Run of plain color
-          pix_cnt = getPixelCountFromData(data);
-          setPixelsToSpecialShadow(row, pix_pos, pix_cnt);
-          break;
+        switch (cmd)
+        {
+          case 0x0: // Lesser block copy
+          case 0x4:
+          case 0x8:
+          case 0xC:
+            pix_cnt = data >> 2 & 63;
+            readPixelsToSpecialShadow(row, pix_pos, pix_cnt);
+            break;
 
-        default:
-          log.error("Unknown special cmd [%X]", data);
-          std::cerr << "SlpFrame: Unknown special cmd at " << std::hex << std::endl;
-          std::vector<Color8XY16>().swap(img_data.special_shadow_mask);
-          return img_data.special_shadow_mask.capacity();
+          case 0x1: // Lesser skip (making pixels transparent)
+          case 0x5:
+          case 0x9:
+          case 0xD:
+            pix_cnt = data >> 2 & 63;
+            pix_pos += pix_cnt;
+            break;
+
+          case 0x2: // Greater block copy
+            pix_cnt = (sub << 4) + read<uint8_t>();
+            readPixelsToSpecialShadow(row, pix_pos, pix_cnt);
+            break;
+
+          case 0x3: // Greater skip
+            pix_cnt = (sub << 4) + read<uint8_t>();
+            pix_pos += pix_cnt;
+            break;
+
+          case 0x7: // Run of plain color
+            pix_cnt = getPixelCountFromData(data);
+            setPixelsToSpecialShadow(row, pix_pos, pix_cnt);
+            break;
+
+          default:
+            log.error("Unknown special cmd [%X]", data);
+            std::cerr << "SlpFrame: Unknown special cmd at " << std::hex << std::endl;
+            std::vector<Color8XY16>().swap(img_data.special_shadow_mask);
+            return img_data.special_shadow_mask.capacity();
+        }
       }
     }
   }
@@ -741,8 +779,7 @@ size_t SlpFrame::loadSpecialShadow(void)
 }
 
 //------------------------------------------------------------------------------
-void SlpFrame::readPixelsToImage(uint32_t row, uint32_t &col,
-                                 uint32_t count, bool player_col)
+void SlpFrame::readPixelsToImage(uint32_t row, uint32_t &col, uint32_t count, bool player_col)
 {
   uint32_t to_pos = col + count;
   while (col < to_pos)
@@ -764,8 +801,7 @@ void SlpFrame::readPixelsToImage(uint32_t row, uint32_t &col,
 }
 
 //------------------------------------------------------------------------------
-void SlpFrame::readPixelsToImage32(uint32_t row, uint32_t &col,
-                                 uint32_t count, uint8_t special)
+void SlpFrame::readPixelsToImage32(uint32_t row, uint32_t &col, uint32_t count, uint8_t special)
 {
   uint32_t to_pos = col + count;
   while (col < to_pos)
@@ -798,8 +834,7 @@ void SlpFrame::readPixelsToSpecialShadow(uint32_t row, uint32_t &col, uint32_t c
 }
 
 //------------------------------------------------------------------------------
-void SlpFrame::setPixelsToColor(uint32_t row, uint32_t &col, uint32_t count,
-                                bool player_col)
+void SlpFrame::setPixelsToColor(uint32_t row, uint32_t &col, uint32_t count, bool player_col)
 {
   if (programmed_decay)
   {
@@ -821,8 +856,7 @@ void SlpFrame::setPixelsToColor(uint32_t row, uint32_t &col, uint32_t count,
 }
 
 //------------------------------------------------------------------------------
-void SlpFrame::setPixelsToColor32(uint32_t row, uint32_t &col, uint32_t count,
-                                bool player_col)
+void SlpFrame::setPixelsToColor32(uint32_t row, uint32_t &col, uint32_t count, bool player_col)
 {
   uint32_t bgra = read<uint32_t>();
   uint32_t to_pos = col + count;
@@ -891,9 +925,13 @@ uint8_t SlpFrame::getPixelCountFromData(uint8_t data)
   data = (data & 0xF0) >> 4;
 
   if (data == 0)
+  {
     pix_cnt = read<uint8_t>();
+  }
   else
+  {
     pix_cnt = data;
+  }
 
   return pix_cnt;
 }
@@ -916,10 +954,13 @@ size_t SlpFrame::purge(void)
 }
 
 //------------------------------------------------------------------------------
-void SlpFrame::handleColors(cnt_type count_type, uint32_t row, uint32_t col,
-  uint32_t count, std::vector<uint8_t> &commands)
+void SlpFrame::handleColors(
+  cnt_type count_type, uint32_t row, uint32_t col, uint32_t count, std::vector<uint8_t> &commands)
 {
-  if (count == 0) return;
+  if (count == 0)
+  {
+    return;
+  }
   switch (count_type)
   {
     case CNT_TRANSPARENT:
@@ -933,9 +974,7 @@ void SlpFrame::handleColors(cnt_type count_type, uint32_t row, uint32_t col,
         commands.push_back(0x1 | count << 2);
       }
       break;
-    case CNT_SAME:
-      handleSpecial(0x7, row, col, count, 1, commands);
-      break;
+    case CNT_SAME: handleSpecial(0x7, row, col, count, 1, commands); break;
     case CNT_DIFF:
       if (count > 0x3F) // Greater copy.
       {
@@ -954,9 +993,7 @@ void SlpFrame::handleColors(cnt_type count_type, uint32_t row, uint32_t col,
       commands.push_back(count);
       pushPixelsToBuffer(row, col, count, commands);
       break;
-    case CNT_PLAYER:
-      handleSpecial(0x6, row, col, count, count, commands);
-      break;
+    case CNT_PLAYER: handleSpecial(0x6, row, col, count, count, commands); break;
     case CNT_SHIELD:
       if (count == 1)
       {
@@ -979,16 +1016,14 @@ void SlpFrame::handleColors(cnt_type count_type, uint32_t row, uint32_t col,
         commands.push_back(count);
       }
       break;
-    case CNT_SHADOW:
-      handleSpecial(0xB, row, col, count, 0, commands);
-      break;
-    default: break;
+    case CNT_SHADOW: handleSpecial(0xB, row, col, count, 0, commands); break;
+    default:         break;
   }
 }
 
 //------------------------------------------------------------------------------
-void SlpFrame::handleSpecial(uint8_t cmd, uint32_t row, uint32_t col,
-  uint32_t count, uint32_t pixs, std::vector<uint8_t> &commands)
+void SlpFrame::handleSpecial(
+  uint8_t cmd, uint32_t row, uint32_t col, uint32_t count, uint32_t pixs, std::vector<uint8_t> &commands)
 {
   while (count > 0xFF)
   {
@@ -1011,8 +1046,7 @@ void SlpFrame::handleSpecial(uint8_t cmd, uint32_t row, uint32_t col,
 }
 
 //------------------------------------------------------------------------------
-void SlpFrame::pushPixelsToBuffer(uint32_t row, uint32_t col, uint32_t count,
-  std::vector<uint8_t> &commands)
+void SlpFrame::pushPixelsToBuffer(uint32_t row, uint32_t col, uint32_t count, std::vector<uint8_t> &commands)
 {
   if (is32bit())
   {
@@ -1052,11 +1086,14 @@ void SlpFrame::save(SlpSaveData &save_data)
   serialize<uint32_t>(save_data.cmd_offsets, height_);
 
   for (uint8_t command : save_data.commands)
+  {
     serialize<uint8_t>(command);
+  }
 
 #ifndef NDEBUG
   std::chrono::time_point<std::chrono::system_clock> endTime = std::chrono::system_clock::now();
-  log.debug("SLP frame data saving took [%u] milliseconds", std::chrono::duration_cast<std::chrono::milliseconds>(endTime - startTime).count());
+  log.debug("SLP frame data saving took [%u] milliseconds",
+    std::chrono::duration_cast<std::chrono::milliseconds>(endTime - startTime).count());
 #endif
 }
 
@@ -1079,7 +1116,7 @@ SlpFramePtr SlpFrame::mirrorX(void)
 
   for (uint32_t row = 0; row < height_; ++row)
   {
-    for (uint32_t c1 = 0, c2 = width_; c2--> 0; ++c1)
+    for (uint32_t c1 = 0, c2 = width_; c2-- > 0; ++c1)
     {
       if (is32bit())
       {
@@ -1095,7 +1132,7 @@ SlpFramePtr SlpFrame::mirrorX(void)
 
   // Let std::set sort the pixels for us.
   std::set<XY16> new_shadow_mask;
-  for(XY16 pixel: img_data.shadow_mask)
+  for (XY16 pixel : img_data.shadow_mask)
   {
     pixel.x = swapper - pixel.x;
     new_shadow_mask.emplace(pixel);
@@ -1103,7 +1140,7 @@ SlpFramePtr SlpFrame::mirrorX(void)
   new_data.shadow_mask = std::vector<XY16>(new_shadow_mask.begin(), new_shadow_mask.end());
 
   std::set<XY16> new_shield_mask;
-  for(XY16 pixel: img_data.shield_mask)
+  for (XY16 pixel : img_data.shield_mask)
   {
     pixel.x = swapper - pixel.x;
     new_shield_mask.emplace(pixel);
@@ -1111,7 +1148,7 @@ SlpFramePtr SlpFrame::mirrorX(void)
   new_data.shield_mask = std::vector<XY16>(new_shield_mask.begin(), new_shield_mask.end());
 
   std::set<XY16> new_outline_pc_mask;
-  for(XY16 pixel: img_data.outline_pc_mask)
+  for (XY16 pixel : img_data.outline_pc_mask)
   {
     pixel.x = swapper - pixel.x;
     new_outline_pc_mask.emplace(pixel);
@@ -1119,7 +1156,7 @@ SlpFramePtr SlpFrame::mirrorX(void)
   new_data.outline_pc_mask = std::vector<XY16>(new_outline_pc_mask.begin(), new_outline_pc_mask.end());
 
   std::set<XY16> new_transparency_mask;
-  for(XY16 pixel: img_data.transparency_mask)
+  for (XY16 pixel : img_data.transparency_mask)
   {
     pixel.x = swapper - pixel.x;
     new_transparency_mask.emplace(pixel);
@@ -1127,7 +1164,7 @@ SlpFramePtr SlpFrame::mirrorX(void)
   new_data.transparency_mask = std::vector<XY16>(new_transparency_mask.begin(), new_transparency_mask.end());
 
   std::set<Color8XY16> new_player_color_mask;
-  for(Color8XY16 pixel: img_data.player_color_mask)
+  for (Color8XY16 pixel : img_data.player_color_mask)
   {
     pixel.x = swapper - pixel.x;
     new_player_color_mask.emplace(pixel);

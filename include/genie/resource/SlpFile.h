@@ -52,7 +52,10 @@ public:
   //
   virtual ~SlpFile();
 
-  inline bool isSLP(void) const override { return true; }
+  inline bool isSLP(void) const override
+  {
+    return true;
+  }
 
   //----------------------------------------------------------------------------
   /// Loads contents of a sprite file and then unlocks the file for others.
@@ -67,7 +70,10 @@ public:
   //----------------------------------------------------------------------------
   /// Check whether the file's content is loaded or not.
   //
-  inline bool isLoaded(void) const { return loaded_; }
+  inline bool isLoaded(void) const
+  {
+    return loaded_;
+  }
 
   //----------------------------------------------------------------------------
   /// Return number of frames stored in the file. Available after load.

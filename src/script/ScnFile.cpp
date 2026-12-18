@@ -97,7 +97,7 @@ void ScnFile::serializeObject(void)
   compressor_.beginCompression();
   std::cout << "Start compression: " << tellg() << std::endl;
 
-// Compressed header:
+  // Compressed header:
 
   serialize<uint32_t>(nextUnitID);
 
@@ -105,13 +105,24 @@ void ScnFile::serializeObject(void)
 
   serialize<ISerializable>(map);
 
-  if (scn_ver == "1.20" || scn_ver == "1.21") scn_internal_ver = 1.14f;
-  else if (scn_ver == "1.17" || scn_ver == "1.18" || scn_ver == "1.19") scn_internal_ver = 1.13f;
-  else if (scn_ver == "1.14" || scn_ver == "1.15" || scn_ver == "1.16") scn_internal_ver = 1.12f;
+  if (scn_ver == "1.20" || scn_ver == "1.21")
+  {
+    scn_internal_ver = 1.14f;
+  }
+  else if (scn_ver == "1.17" || scn_ver == "1.18" || scn_ver == "1.19")
+  {
+    scn_internal_ver = 1.13f;
+  }
+  else if (scn_ver == "1.14" || scn_ver == "1.15" || scn_ver == "1.16")
+  {
+    scn_internal_ver = 1.12f;
+  }
 
   serializeSize<uint32_t>(playerCount1_, playerUnits.size());
   if (scn_internal_ver > 1.06f)
+  {
     serializeSub<ScnPlayerResources>(playerResources, 8);
+  }
   else
   {
     // A lot of data is read here.
@@ -126,18 +137,24 @@ void ScnFile::serializeObject(void)
   scn_trigger_ver = triggerVersion;
 
   if (scn_trigger_ver > 1.4f)
+  {
     serialize<uint8_t>(objectivesStartingState);
+  }
   serializeSize<uint32_t>(numTriggers_, triggers.size());
   serializeSub<Trigger>(triggers, numTriggers_);
   if (scn_trigger_ver > 1.3f)
+  {
     serialize<int32_t>(triggerDisplayOrder, numTriggers_);
+  }
 
   if (scn_ver == "1.21" || scn_ver == "1.20" || scn_ver == "1.19" || scn_ver == "1.18")
   {
     serialize<uint32_t>(includeFiles);
     serialize<uint32_t>(perErrorIncluded);
     if (perErrorIncluded)
+    {
       serialize<uint32_t>(perError, 99);
+    }
     if (includeFiles)
     {
       serializeSize<uint32_t>(fileCount_, includedFiles.size());
@@ -158,14 +175,14 @@ ScnIncludedFile::~ScnIncludedFile()
 
 void ScnIncludedFile::serializeObject(void)
 {
-    serializeSizedString<uint32_t>(perFileName, false);
-    serializeSizedString<uint32_t>(someString, false);
+  serializeSizedString<uint32_t>(perFileName, false);
+  serializeSizedString<uint32_t>(someString, false);
 }
 
 //------------------------------------------------------------------------------
 void ScnFile::serializeVersion(void)
 {
-/* Internal versions
+  /* Internal versions
 1.01 - 1.00
 1.02 - 1.03
 1.03 - 1.03
@@ -189,27 +206,27 @@ void ScnFile::serializeVersion(void)
 1.21 - 1.14
 */
 
-// "1.01"
-// "1.02"
-// "1.03"
-// "1.04"
-// "1.05"
-// "1.06"
-// "1.07"
-// "1.08"
-// "1.09"
-// "1.10" Rise of Rome? 1.10 is used for trial versions till 1.19
-// "1.11"
-// "1.12"
-// "1.13"
-// "1.14" from this onwards the handling is same.
-// "1.15"
-// "1.16"
-// "1.17"
-// "1.18" first AoK?
-// "1.19"
-// "1.20"
-// "1.21" The Conquerors?
+  // "1.01"
+  // "1.02"
+  // "1.03"
+  // "1.04"
+  // "1.05"
+  // "1.06"
+  // "1.07"
+  // "1.08"
+  // "1.09"
+  // "1.10" Rise of Rome? 1.10 is used for trial versions till 1.19
+  // "1.11"
+  // "1.12"
+  // "1.13"
+  // "1.14" from this onwards the handling is same.
+  // "1.15"
+  // "1.16"
+  // "1.17"
+  // "1.18" first AoK?
+  // "1.19"
+  // "1.20"
+  // "1.21" The Conquerors?
 
   /*if (isOperation(OP_WRITE))
   {

@@ -46,9 +46,13 @@ void Tech::setGameVersion(GameVersion gv)
 unsigned short Tech::getRequiredTechsSize()
 {
   if (getGameVersion() >= GV_AoKA)
+  {
     return 6;
+  }
   else
+  {
     return 4;
+  }
 }
 
 //------------------------------------------------------------------------------
@@ -63,7 +67,7 @@ void Tech::serializeObject(void)
 
   if (gv >= GV_AoKB)
   {
-    serialize<int16_t>(Civ);// 10.22
+    serialize<int16_t>(Civ);          // 10.22
     serialize<int16_t>(FullTechMode); // 10.77
   }
 

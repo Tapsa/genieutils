@@ -53,13 +53,21 @@ void Unit::serializeObject(void)
   GameVersion gv = getGameVersion();
 
   //Type 10+
-  if (gv < GV_AoEB && isOperation(OP_WRITE)) Type /= 10;
+  if (gv < GV_AoEB && isOperation(OP_WRITE))
+  {
+    Type /= 10;
+  }
   serialize<uint8_t>(Type); // 7 = 70 in AoE alphas etc
-  if (gv < GV_AoEB && isOperation(OP_READ)) Type *= 10;
+  if (gv < GV_AoEB && isOperation(OP_READ))
+  {
+    Type *= 10;
+  }
 
   int16_t name_len = 0;
   if (gv > GV_LatestTap && gv < GV_C2 || gv < GV_Tapsa || gv > GV_LatestDE2)
+  {
     serializeSize<int16_t>(name_len, Name);
+  }
   serialize<int16_t>(ID);
   if (gv <= GV_LatestDE2 && gv >= GV_C15)
   {
@@ -89,10 +97,14 @@ void Unit::serializeObject(void)
   serialize<float>(CollisionSize.z);
   serialize<int16_t>(TrainSound);
   if (gv >= GV_AoKE3)
+  {
     serialize<int16_t>(DamageSound);
+  }
   serialize<int16_t>(DeadUnitID);
   if (gv >= GV_T6 && gv <= GV_LatestTap || gv >= GV_C7 && gv <= GV_LatestDE2)
+  {
     serialize<int16_t>(BloodUnitID);
+  }
   serialize<uint8_t>(SortNumber);
   serialize<uint8_t>(CanBeBuiltOn);
   serialize<int16_t>(IconID);
@@ -101,10 +113,14 @@ void Unit::serializeObject(void)
   serialize<uint8_t>(Enabled);
 
   if (gv >= GV_AoK) // 11.48
+  {
     serialize<uint8_t>(Disabled);
+  }
 
   if (gv >= GV_MIK)
+  {
     serializePair<int16_t>(PlacementSideTerrain);
+  }
   serializePair<int16_t>(PlacementTerrain); // Before AoE, this also contains side terrain.
   serializePair<float>(ClearanceSize);
   serialize<uint8_t>(HillMode);
@@ -143,7 +159,7 @@ void Unit::serializeObject(void)
       {
         serialize<uint8_t>(ObstructionType);
         serialize<uint8_t>(ObstructionClass); // 9.56
-        if (gv >= GV_TC) // 11.55
+        if (gv >= GV_TC)                      // 11.55
         {
           serialize<uint8_t>(Trait);
           serialize<uint8_t>(Civilization);
@@ -210,39 +226,63 @@ void Unit::serializeObject(void)
   }
 
   if (gv >= GV_AoE) // 7.12
+  {
     serialize<int16_t>(CopyID);
+  }
 
   if (gv >= GV_AoKA) // 9.49
+  {
     serialize<int16_t>(BaseID);
+  }
 
   if (gv >= GV_T5 && gv <= GV_LatestTap)
+  {
     serialize<int16_t>(TelemetryID);
+  }
 
   if (Type == UT_AoeTrees)
+  {
     return;
+  }
 
   if (Type >= UT_Flag)
+  {
     serialize<float>(Speed);
+  }
   else
+  {
     return;
+  }
 
   if (Type >= UT_Dead_Fish)
+  {
     serialize<ISerializable>(DeadFish);
+  }
 
   if (Type >= UT_Bird)
+  {
     serialize<ISerializable>(Bird);
+  }
 
   if (Type >= UT_Combatant)
+  {
     serialize<ISerializable>(Type50);
+  }
 
   if (Type == UT_Projectile)
+  {
     serialize<ISerializable>(Projectile);
+  }
 
   if (Type >= UT_Creatable)
+  {
     serialize<ISerializable>(Creatable);
+  }
 
   if (Type == UT_Building)
+  {
     serialize<ISerializable>(Building);
+  }
 }
 
 }

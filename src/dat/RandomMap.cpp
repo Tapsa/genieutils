@@ -49,9 +49,14 @@ void RandomMaps::serializeObject()
     serializeSize<uint32_t>(random_map_count, OldMaps.size());
 
     if (isOperation(OP_READ))
+    {
       OldMaps.resize(random_map_count);
-    for (auto &sub: OldMaps)
+    }
+
+    for (auto &sub : OldMaps)
+    {
       serialize<int32_t>(sub, 852);
+    }
   }
   else
   {
@@ -89,9 +94,11 @@ void MapInfo::setGameVersion(GameVersion gv)
 void MapInfo::serializeObject(void)
 {
   if (!io_all_)
+  {
     serialize<int32_t>(MapID);
+  }
 
-// Yes. These are read and written twice.
+  // Yes. These are read and written twice.
 
   serialize<int32_t>(BorderSouthWest);
   serialize<int32_t>(BorderNorthWest);
@@ -108,25 +115,33 @@ void MapInfo::serializeObject(void)
   serialize<int32_t>(MapLandsPtr);
 
   if (io_all_)
+  {
     serializeSub<MapLand>(MapLands, count);
+  }
 
   serializeSize<uint32_t>(count, MapTerrains.size());
   serialize<int32_t>(MapTerrainsPtr);
 
   if (io_all_)
+  {
     serializeSub<MapTerrain>(MapTerrains, count);
+  }
 
   serializeSize<uint32_t>(count, MapUnits.size());
   serialize<int32_t>(MapUnitsPtr);
 
   if (io_all_)
+  {
     serializeSub<MapUnit>(MapUnits, count);
+  }
 
   serializeSize<uint32_t>(count, MapElevations.size());
   serialize<int32_t>(MapElevationsPtr);
 
   if (io_all_)
+  {
     serializeSub<MapElevation>(MapElevations, count);
+  }
 
   io_all_ = !io_all_;
 }
@@ -151,7 +166,7 @@ void MapLand::setGameVersion(GameVersion gv)
 void MapLand::serializeObject(void)
 {
   serialize<int32_t>(LandID);
-  serialize<uint32_t>(Terrain);//uint8_t
+  serialize<uint32_t>(Terrain); //uint8_t
   serialize<int32_t>(LandSpacing);
   serialize<int32_t>(BaseSize);
   serialize<uint8_t>(Zone);

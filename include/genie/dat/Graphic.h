@@ -55,9 +55,9 @@ public:
 
   union
   {
-     /// SLP resource id
-     int32_t SLP = -1;
-     int16_t ResourceIdS16;
+    /// SLP resource id
+    int32_t SLP = -1;
+    int16_t ResourceIdS16;
   };
 
   //TODO

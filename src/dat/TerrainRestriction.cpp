@@ -29,8 +29,7 @@ unsigned short TerrainRestriction::terrain_count_ = 0;
 
 //------------------------------------------------------------------------------
 TerrainRestriction::TerrainRestriction() :
-  PassableBuildableDmgMultiplier(terrain_count_),
-  TerrainPassGraphics(terrain_count_)
+  PassableBuildableDmgMultiplier(terrain_count_), TerrainPassGraphics(terrain_count_)
 {
 }
 

@@ -47,13 +47,13 @@ public:
 
   union
   {
-     int32_t BlendPriority = 0;
-     int16_t BlendPriorityS16;
+    int32_t BlendPriority = 0;
+    int16_t BlendPriorityS16;
   };
   union
   {
-     int32_t BlendType = 0;
-     int16_t BlendTypeS16;
+    int32_t BlendType = 0;
+    int16_t BlendTypeS16;
   };
 
   std::string OverlayMaskName = "";

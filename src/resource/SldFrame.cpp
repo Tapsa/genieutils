@@ -125,11 +125,11 @@ size_t SldFrame::load(std::istream &istr, const SldFrame *previous_frame)
     {
       switch (type)
       {
-        case SldLayer::Main: prev_layer = previous_frame->getMainLayer(); break;
-        case SldLayer::Shadow: prev_layer = previous_frame->getShadowLayer(); break;
-        case SldLayer::Damage: prev_layer = previous_frame->getDamageLayer(); break;
+        case SldLayer::Main:        prev_layer = previous_frame->getMainLayer(); break;
+        case SldLayer::Shadow:      prev_layer = previous_frame->getShadowLayer(); break;
+        case SldLayer::Damage:      prev_layer = previous_frame->getDamageLayer(); break;
         case SldLayer::PlayerColor: prev_layer = previous_frame->getPlayerColorLayer(); break;
-        default: break;
+        default:                    break;
       }
 
       if (prev_layer && prev_layer->pixels.empty())

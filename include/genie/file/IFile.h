@@ -34,7 +34,6 @@ namespace genie
 class IFile : public ISerializable
 {
 public:
-
   //----------------------------------------------------------------------------
   IFile();
   IFile(const IFile &) = delete;
@@ -95,7 +94,6 @@ public:
   virtual void saveAs(const char *fileName);
 
 protected:
-
   //----------------------------------------------------------------------------
   /// The unload method will be called before loading an object, but only
   /// if the object was already loaded once.
@@ -123,21 +121,15 @@ public:
   {
     switch (dir)
     {
-      case std::ios_base::beg:
-        setg(eback(), eback() + off, egptr());
-        break;
-      case std::ios_base::end:
-        setg(eback(), egptr() + off, egptr());
-        break;
-      case std::ios_base::cur:
-        gbump(static_cast<int>(off));
-        break;
+      case std::ios_base::beg: setg(eback(), eback() + off, egptr()); break;
+      case std::ios_base::end: setg(eback(), egptr() + off, egptr()); break;
+      case std::ios_base::cur: gbump(static_cast<int>(off)); break;
     }
     return gptr() - eback();
   }
 
-  std::streampos seekpos(std::streampos pos,
-    std::ios_base::openmode which = std::ios_base::in | std::ios_base::out) override
+  std::streampos seekpos(
+    std::streampos pos, std::ios_base::openmode which = std::ios_base::in | std::ios_base::out) override
   {
     return seekoff(pos - std::streampos(std::streamoff(0)), std::ios_base::beg, which);
   }
@@ -146,8 +138,7 @@ public:
 class IMemoryStream : public std::istream
 {
 public:
-  IMemoryStream(char *begin, char *end) :
-    std::istream(&buffer_), buffer_(begin, end)
+  IMemoryStream(char *begin, char *end) : std::istream(&buffer_), buffer_(begin, end)
   {
     rdbuf(&buffer_);
   }

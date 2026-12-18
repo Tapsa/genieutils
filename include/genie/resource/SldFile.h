@@ -37,12 +37,18 @@ public:
   SldFile();
   ~SldFile() override;
 
-  bool isSLD() const override { return true; }
+  bool isSLD() const override
+  {
+    return true;
+  }
 
   void loadAndRelease(const char *fileName) override;
   void unload() override;
 
-  bool isLoaded() const { return loaded_; }
+  bool isLoaded() const
+  {
+    return loaded_;
+  }
 
   uint16_t getFrameCount() const override;
   SldFramePtr getFrame(uint16_t frame = 0);

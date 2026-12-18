@@ -34,7 +34,6 @@ void ISerializable::readObject(std::istream &istr)
   istr_->seekg(init_read_pos_);
 
   serializeObject();
-
 }
 
 //------------------------------------------------------------------------------
@@ -43,7 +42,6 @@ void ISerializable::writeObject(std::ostream &ostr)
   setOperation(OP_WRITE);
   ostr_ = &ostr;
   serializeObject();
-
 }
 
 //------------------------------------------------------------------------------
@@ -58,7 +56,7 @@ size_t ISerializable::objectSize(void)
 }
 
 //------------------------------------------------------------------------------
-void ISerializable::serializeSubObject(ISerializable * const other)
+void ISerializable::serializeSubObject(ISerializable *const other)
 {
   istr_ = other->istr_;
   ostr_ = other->ostr_;
@@ -72,12 +70,14 @@ size_t ISerializable::strnlen(const char *str, size_t maxLen)
 {
   size_t len = 0;
 
-  for (unsigned int i=0; i < maxLen; i++)
+  for (unsigned int i = 0; i < maxLen; i++)
   {
     if (str[i] == '\0')
+    {
       return len;
+    }
 
-    len ++;
+    len++;
   }
 
   return maxLen;
@@ -87,13 +87,15 @@ size_t ISerializable::strnlen(const char *str, size_t maxLen)
 std::streampos ISerializable::tellg(void) const
 {
   if (isOperation(OP_READ))
+  {
     return istr_->tellg();
+  }
 
   return 0;
 }
 
 //------------------------------------------------------------------------------
-std::string ISerializable::readString (size_t len)
+std::string ISerializable::readString(size_t len)
 {
   if (len > 0 && !istr_->eof())
   {
@@ -103,10 +105,12 @@ std::string ISerializable::readString (size_t len)
     size_t tmp_len = ISerializable::strnlen(buf, len);
 
     if (tmp_len < len)
+    {
       len = tmp_len;
+    }
 
     std::string ret(buf, len);
-    delete [] buf;
+    delete[] buf;
 
     return ret;
   }
@@ -122,11 +126,13 @@ void ISerializable::writeString(std::string str, size_t len)
   str.copy(buf, len);
 
   for (size_t i = str.size(); i < len; i++)
+  {
     buf[i] = 0; // fill up with 0
+  }
 
   ostr_->write(buf, len);
 
-  delete [] buf;
+  delete[] buf;
 }
 
 }

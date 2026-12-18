@@ -27,8 +27,7 @@ namespace unit
 {
 
 Building::Building() : //Creatable(),
-  Annexes(BUILDING_ANNEXES_SIZE),
-  LootingTable(LOOTABLE_RES_COUNT)
+  Annexes(BUILDING_ANNEXES_SIZE), LootingTable(LOOTABLE_RES_COUNT)
 {
 }
 
@@ -82,7 +81,9 @@ void Building::serializeObject(void)
     serialize<uint8_t>(CanBurn);
     serializeSub<unit::BuildingAnnex>(Annexes, BUILDING_ANNEXES_SIZE); // 40 bytes
     if (gv >= GV_AoKA)
+    {
       serialize<int16_t>(HeadUnit); // 9.89
+    }
     serialize<int16_t>(TransformUnit);
     serialize<int16_t>(TransformSound);
   }

@@ -44,13 +44,17 @@ SmxFrame::~SmxFrame()
 
 void SmxFrame::findMaximumExtents(void)
 {
-  hotspot_x_ = std::max<int16_t>(main_layer_.hotspot_x, std::max<int16_t>(shadow_layer_.hotspot_x, outline_layer_.hotspot_x));
-  hotspot_y_ = std::max<int16_t>(main_layer_.hotspot_y, std::max<int16_t>(shadow_layer_.hotspot_y, outline_layer_.hotspot_y));
+  hotspot_x_ =
+    std::max<int16_t>(main_layer_.hotspot_x, std::max<int16_t>(shadow_layer_.hotspot_x, outline_layer_.hotspot_x));
+  hotspot_y_ =
+    std::max<int16_t>(main_layer_.hotspot_y, std::max<int16_t>(shadow_layer_.hotspot_y, outline_layer_.hotspot_y));
 
   int32_t opposite_hotspot_x = std::max<int32_t>(-main_layer_.hotspot_x + main_layer_.width,
-    std::max<int32_t>(-shadow_layer_.hotspot_x + shadow_layer_.width, -outline_layer_.hotspot_x + outline_layer_.width));
+    std::max<int32_t>(
+      -shadow_layer_.hotspot_x + shadow_layer_.width, -outline_layer_.hotspot_x + outline_layer_.width));
   int32_t opposite_hotspot_y = std::max<int32_t>(-main_layer_.hotspot_y + main_layer_.height,
-    std::max<int32_t>(-shadow_layer_.hotspot_y + shadow_layer_.height, -outline_layer_.hotspot_y + outline_layer_.height));
+    std::max<int32_t>(
+      -shadow_layer_.hotspot_y + shadow_layer_.height, -outline_layer_.hotspot_y + outline_layer_.height));
 
   width_ = static_cast<uint32_t>(hotspot_x_ + opposite_hotspot_x);
   height_ = static_cast<uint32_t>(hotspot_y_ + opposite_hotspot_y);

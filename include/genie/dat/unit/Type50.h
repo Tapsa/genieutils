@@ -40,8 +40,8 @@ public:
 
   union
   {
-     int16_t BaseArmor = 1000;
-     uint8_t BaseArmorU8;
+    int16_t BaseArmor = 1000;
+    uint8_t BaseArmorU8;
   };
   std::vector<unit::AttackOrArmor> Attacks;
   std::vector<unit::AttackOrArmor> Armours;

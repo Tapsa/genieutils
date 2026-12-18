@@ -37,8 +37,8 @@ public:
   int32_t WalkTileSpriteID = -1;
   union
   {
-     int32_t WalkSpriteRate = 0;
-     float WalkSpriteRateF;
+    int32_t WalkSpriteRate = 0;
+    float WalkSpriteRateF;
   };
 
 private:

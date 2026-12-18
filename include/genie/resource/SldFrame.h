@@ -72,10 +72,22 @@ public:
   SldLayer damage_layer_;
   SldLayer player_color_layer_;
 
-  const SldLayer *getMainLayer() const { return &main_layer_; }
-  const SldLayer *getShadowLayer() const { return &shadow_layer_; }
-  const SldLayer *getDamageLayer() const { return &damage_layer_; }
-  const SldLayer *getPlayerColorLayer() const { return &player_color_layer_; }
+  const SldLayer *getMainLayer() const
+  {
+    return &main_layer_;
+  }
+  const SldLayer *getShadowLayer() const
+  {
+    return &shadow_layer_;
+  }
+  const SldLayer *getDamageLayer() const
+  {
+    return &damage_layer_;
+  }
+  const SldLayer *getPlayerColorLayer() const
+  {
+    return &player_color_layer_;
+  }
 
 private:
   static Logger &log;

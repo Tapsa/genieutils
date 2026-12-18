@@ -48,11 +48,10 @@ public:
 
   std::vector<ResearchConnection> ResearchConnections;
 
-  static unsigned short getCount();//GameVersion gv);
+  static unsigned short getCount(); //GameVersion gv);
 
 private:
   virtual void serializeObject(void);
-
 };
 
 namespace techtree
@@ -61,11 +60,7 @@ namespace techtree
 class Common : public ISerializable
 {
 public:
-  Common() {}
-
-  virtual ~Common() {}
-
-  virtual void setGameVersion(GameVersion gv)
+  void setGameVersion(GameVersion gv) override
   {
     ISerializable::setGameVersion(gv);
     UnitResearch.resize(getSlots());
@@ -83,15 +78,21 @@ public:
   unsigned short getSlots()
   {
     if (getGameVersion() >= genie::GV_SWGB)
+    {
       return 20;
+    }
     else if (getGameVersion() >= genie::GV_AoKB)
+    {
       return 10;
+    }
     else
+    {
       return 5;
+    }
   }
 
 private:
-  virtual void serializeObject(void) // 84 bytes, 164 in SWGB
+  void serializeObject(void) override // 84 bytes, 164 in SWGB
   {
     serialize<int32_t>(SlotsUsed);
     serialize<int32_t>(UnitResearch, getSlots());
@@ -109,7 +110,7 @@ public:
   virtual ~TechTreeAge();
   virtual void setGameVersion(GameVersion gv);
 
-  int32_t ID = -1; //Age ID
+  int32_t ID = -1;    //Age ID
   uint8_t Status = 2; //Always 2
 
   std::vector<int32_t> Buildings;
@@ -187,7 +188,6 @@ public:
 
 private:
   virtual void serializeObject(void);
-
 };
 
 class ResearchConnection : public ISerializable

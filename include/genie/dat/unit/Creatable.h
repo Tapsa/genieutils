@@ -95,7 +95,6 @@ public:
 
 protected:
   virtual void serializeObject(void);
-
 };
 
 }

@@ -40,10 +40,14 @@ class ISerializable
 
 public:
   //----------------------------------------------------------------------------
-  ISerializable() : operation_(Operation::OP_CALC_SIZE), size_(0) {}
+  ISerializable() : operation_(Operation::OP_CALC_SIZE), size_(0)
+  {
+  }
 
   //----------------------------------------------------------------------------
-  virtual ~ISerializable() {}
+  virtual ~ISerializable()
+  {
+  }
 
   //----------------------------------------------------------------------------
   /// Set position to start reading the object from stream
@@ -101,10 +105,9 @@ public:
 
   /// Updates the game version of all objects in vec
   //
-  template <typename T>
-  static void updateGameVersion(GameVersion gv, std::vector<T> &vec)
+  template <typename T> static void updateGameVersion(GameVersion gv, std::vector<T> &vec)
   {
-    for (auto &it: vec)
+    for (auto &it : vec)
     {
       ISerializable *item = static_cast<ISerializable *>(&it);
       item->setGameVersion(gv);
@@ -132,7 +135,6 @@ public:
   static double scn_trigger_ver;
 
 protected:
-
   enum Operation
   {
     OP_READ = 0,
@@ -142,8 +144,7 @@ protected:
 
   /// Updates the gv of all objects with the gv of this object.
   //
-  template <typename T>
-  void updateGameVersion(std::vector<T> &vec)
+  template <typename T> void updateGameVersion(std::vector<T> &vec)
   {
     updateGameVersion<T>(getGameVersion(), vec);
   }
@@ -185,7 +186,7 @@ protected:
   }
 
   //----------------------------------------------------------------------------
-  inline std::istream * getIStream(void)
+  inline std::istream *getIStream(void)
   {
     return istr_;
   }
@@ -197,7 +198,7 @@ protected:
   }
 
   //----------------------------------------------------------------------------
-  inline std::ostream * getOStream(void)
+  inline std::ostream *getOStream(void)
   {
     return ostr_;
   }
@@ -243,8 +244,7 @@ protected:
   ///
   /// @return read data
   //
-  template <typename T>
-  T read()
+  template <typename T> T read()
   {
     if (!istr_->eof())
     {
@@ -260,8 +260,7 @@ protected:
   ///
   /// @param data to write.
   //
-  template <typename T>
-  void write(T &data)
+  template <typename T> void write(T &data)
   {
     ostr_->write(reinterpret_cast<char *>(&data), sizeof(T));
   }
@@ -269,13 +268,14 @@ protected:
   //----------------------------------------------------------------------------
   /// Generic read method for arrays. It allocates new space if pointer is 0.
   //
-  template <typename T>
-  void read(T **array, size_t len)
+  template <typename T> void read(T **array, size_t len)
   {
     if (!istr_->eof())
     {
       if (*array == 0)
+      {
         *array = new T[len];
+      }
 
       istr_->read(reinterpret_cast<char *>(*array), sizeof(T) * len);
     }
@@ -284,8 +284,7 @@ protected:
   //----------------------------------------------------------------------------
   /// Writes an array to file.
   //
-  template <typename T>
-  void write(T **data, size_t len)
+  template <typename T> void write(T **data, size_t len)
   {
     ostr_->write(reinterpret_cast<char *>(*data), sizeof(T) * len);
   }
@@ -297,8 +296,7 @@ protected:
   /// @param str string to serialize
   /// @param cString if enabled, string ends with a \0 (default)
   //
-  template <typename T>
-  void serializeSizedString(std::string &str, bool cString = true)
+  template <typename T> void serializeSizedString(std::string &str, bool cString = true)
   {
     T size;
 
@@ -316,8 +314,7 @@ protected:
   }
 
   // What abomination is this?
-  template <typename T>
-  void serializeForcedString(std::string &str)
+  template <typename T> void serializeForcedString(std::string &str)
   {
     T size;
     if (isOperation(OP_WRITE))
@@ -332,67 +329,53 @@ protected:
     serialize(str, size);
   }
 
-  template <typename T>
-  void serializeSizedStrings(std::vector<std::string> &vec, size_t size,
-                             bool cString = true)
+  template <typename T> void serializeSizedStrings(std::vector<std::string> &vec, size_t size, bool cString = true)
   {
     if (isOperation(OP_READ))
     {
       vec.resize(size);
     }
 
-    for (size_t i=0; i<size; ++i)
+    for (size_t i = 0; i < size; ++i)
+    {
       serializeSizedString<T>(vec[i], cString);
-
+    }
   }
 
   //----------------------------------------------------------------------------
   /// Serialize method for basic data types.
   /// Reads or writes data dependent on set operation.
   //
-  template <typename T>
-  void serialize(T &data)
+  template <typename T> void serialize(T &data)
   {
-    switch(getOperation())
+    switch (getOperation())
     {
-      case OP_WRITE:
-        write<T>(data);
-        break;
-      case OP_READ:
-        data = read<T>();
-        break;
-      case OP_CALC_SIZE:
-        size_ += sizeof(T);
-        break;
+      case OP_WRITE:     write<T>(data); break;
+      case OP_READ:      data = read<T>(); break;
+      case OP_CALC_SIZE: size_ += sizeof(T); break;
     }
   }
 
-  template <typename T>
-  void serialize(ISerializable &data)
+  template <typename T> void serialize(ISerializable &data)
   {
     data.serializeSubObject(this);
 
     if (isOperation(OP_CALC_SIZE))
+    {
       size_ += data.objectSize();
+    }
   }
 
   //----------------------------------------------------------------------------
   /// Reads or writes an array of data dependent on Write_ flag.
   //
-  template <typename T>
-  void serialize(T **data, size_t len)
+  template <typename T> void serialize(T **data, size_t len)
   {
-    switch(getOperation())
+    switch (getOperation())
     {
-      case OP_WRITE:
-        write<T>(data, len);
-        break;
-      case OP_READ:
-        read<T>(data, len);
-        break;
-      case OP_CALC_SIZE:
-        size_ += sizeof(T) * len;
-        break;
+      case OP_WRITE:     write<T>(data, len); break;
+      case OP_READ:      read<T>(data, len); break;
+      case OP_CALC_SIZE: size_ += sizeof(T) * len; break;
     }
   }
 
@@ -403,17 +386,11 @@ protected:
   {
     if (len > 0)
     {
-      switch(getOperation())
+      switch (getOperation())
       {
-        case Operation::OP_WRITE:
-          writeString(str, len);
-          break;
-        case Operation::OP_READ:
-          str = readString(len);
-          break;
-        case Operation::OP_CALC_SIZE:
-          size_ += sizeof(char) * len;
-          break;
+        case Operation::OP_WRITE:     writeString(str, len); break;
+        case Operation::OP_READ:      str = readString(len); break;
+        case Operation::OP_CALC_SIZE: size_ += sizeof(char) * len; break;
       }
     }
   }
@@ -421,80 +398,89 @@ protected:
   //----------------------------------------------------------------------------
   /// Reads or writes an array of data to/from a vector dependent on operation.
   //
-  template <typename T>
-  void serialize(std::vector<T> &vec, size_t size)
+  template <typename T> void serialize(std::vector<T> &vec, size_t size)
   {
-    switch(getOperation())
+    switch (getOperation())
     {
       case OP_WRITE:
         if (vec.size() != size)
-          std::cerr << "Warning!: vector size differs len!" << vec.size() << " " << size <<  std::endl;
+        {
+          std::cerr << "Warning!: vector size differs len!" << vec.size() << " " << size << std::endl;
+        }
 
         for (auto it = vec.begin(); it != vec.end(); ++it)
+        {
           write<T>(*it);
+        }
 
         break;
 
       case OP_READ:
         vec.resize(size);
 
-        for (size_t i=0; i < size; ++i)
+        for (size_t i = 0; i < size; ++i)
+        {
           vec[i] = read<T>();
+        }
 
         break;
 
-      case OP_CALC_SIZE:
-        size_ += size * sizeof(T);
-        break;
+      case OP_CALC_SIZE: size_ += size * sizeof(T); break;
     }
   }
 
   //----------------------------------------------------------------------------
   /// Reads or writes an array of data to/from a vector of vectors dependent on operation.
   //
-  template <typename T>
-  void serialize(std::vector<std::vector<T>> &vec, size_t size, size_t size2)
+  template <typename T> void serialize(std::vector<std::vector<T>> &vec, size_t size, size_t size2)
   {
-    switch(getOperation())
+    switch (getOperation())
     {
       case OP_WRITE:
         if (vec.size() != size)
-          std::cerr << "Warning!: vector size differs len!" << vec.size() << " " << size <<  std::endl;
+        {
+          std::cerr << "Warning!: vector size differs len!" << vec.size() << " " << size << std::endl;
+        }
 
-        for (size_t i=0; i < size; ++i)
+        for (size_t i = 0; i < size; ++i)
+        {
           for (auto it = vec[i].begin(); it != vec[i].end(); ++it)
+          {
             write<T>(*it);
+          }
+        }
 
         break;
 
       case OP_READ:
         vec.resize(size);
 
-        for (size_t i=0; i < size; ++i)
+        for (size_t i = 0; i < size; ++i)
         {
           vec[i].resize(size2);
-          for (size_t j=0; j < size2; ++j)
+          for (size_t j = 0; j < size2; ++j)
+          {
             vec[i][j] = read<T>();
+          }
         }
 
         break;
 
-      case OP_CALC_SIZE:
-        size_ += size * size2 * sizeof(T);
-        break;
+      case OP_CALC_SIZE: size_ += size * size2 * sizeof(T); break;
     }
   }
 
   //----------------------------------------------------------------------------
   /// Serializes a collection of objects that inherit from ISerializable.
   //
-  template <typename T>
-  void serializeSub(std::vector<T> &vec, size_t size)
+  template <typename T> void serializeSub(std::vector<T> &vec, size_t size)
   {
     if (isOperation(OP_WRITE) || isOperation(OP_CALC_SIZE))
     {
       if (vec.size() != size)
-        std::cerr << "Warning!: vector size differs size!" << vec.size() << " " << size <<  std::endl;
+      {
+        std::cerr << "Warning!: vector size differs size!" << vec.size() << " " << size << std::endl;
+      }
 
       for (auto it = vec.begin(); it != vec.end(); ++it)
       {
@@ -503,14 +489,16 @@ protected:
         data->serializeSubObject(this);
 
         if (isOperation(OP_CALC_SIZE))
+        {
           size_ += data->objectSize();
+        }
       }
     }
     else
     {
       vec.resize(size);
 
-      for (size_t i=0; i < size; ++i)
+      for (size_t i = 0; i < size; ++i)
       {
         ISerializable *cast_obj = static_cast<ISerializable *>(&vec[i]);
         cast_obj->serializeSubObject(this);
@@ -522,11 +510,12 @@ protected:
   /// Serialize a vector size number. If size differs, the number will be
   /// updated.
   //
-  template <typename T>
-  void serializeSize(T &data, size_t size)
+  template <typename T> void serializeSize(T &data, size_t size)
   {
     if (isOperation(OP_WRITE))
+    {
       data = static_cast<T>(size);
+    }
 
     serialize<T>(data);
   }
@@ -538,8 +527,7 @@ protected:
   /// @param str string to get size from
   /// @param c_str true if cstring (ending with \0).
   ///
-  template <typename T>
-  void serializeSize(T &data, std::string str, bool cString=true)
+  template <typename T> void serializeSize(T &data, std::string str, bool cString = true)
   {
     // calculate new size
     if (isOperation(OP_WRITE))
@@ -547,7 +535,9 @@ protected:
       size_t size = str.size();
 
       if (cString && size != 0)
-        size++;   //counting \0
+      {
+        size++; //counting \0
+      }
 
       data = static_cast<T>(size);
     }
@@ -560,13 +550,11 @@ protected:
   /// value 0. If a pointer is 0, a empty graphic object will be inserted into
   /// the vector.
   //
-  template <typename T>
-  void serializeSubWithPointers(std::vector<T> &vec, size_t size,
-                                std::vector<int32_t> &pointers)
+  template <typename T> void serializeSubWithPointers(std::vector<T> &vec, size_t size, std::vector<int32_t> &pointers)
   {
     if (isOperation(OP_WRITE) || isOperation(OP_CALC_SIZE))
     {
-      for (size_t i=0; i < size; ++i)
+      for (size_t i = 0; i < size; ++i)
       {
         if (pointers[i])
         {
@@ -574,14 +562,16 @@ protected:
           data->serializeSubObject(this);
 
           if (isOperation(OP_CALC_SIZE))
+          {
             size_ += data->objectSize();
+          }
         }
       }
     }
     else
     {
       vec.resize(size);
-      for (size_t i=0; i < size; ++i)
+      for (size_t i = 0; i < size; ++i)
       {
         if (pointers[i])
         {
@@ -598,30 +588,35 @@ protected:
   /// @param p pair
   /// @param only_first if true only the first element will be serialized
   //
-  template <typename T>
-  void serializePair(std::pair<T, T> &p, bool only_first=false)
+  template <typename T> void serializePair(std::pair<T, T> &p, bool only_first = false)
   {
-    switch(getOperation())
+    switch (getOperation())
     {
       case OP_WRITE:
         write<T>(p.first);
 
         if (!only_first)
+        {
           write<T>(p.second);
+        }
         break;
 
       case OP_READ:
         p.first = read<T>();
 
         if (!only_first)
+        {
           p.second = read<T>();
+        }
         break;
 
       case OP_CALC_SIZE:
         size_ += sizeof(T);
 
         if (!only_first)
+        {
           size_ += sizeof(T);
+        }
         break;
     }
   }

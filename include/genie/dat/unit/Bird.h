@@ -51,7 +51,7 @@ public:
   uint32_t WwiseMoveSoundID = 0;
   /// Some animals have this.
   uint8_t RunPattern = 0;
-  std::vector<Task> TaskList;//only in aoe/ror
+  std::vector<Task> TaskList; //only in aoe/ror
 
 protected:
   virtual void serializeObject(void);

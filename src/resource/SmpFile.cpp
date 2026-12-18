@@ -81,7 +81,9 @@ void SmpFile::loadAndRelease(const char *fileName)
 void SmpFile::unload(void)
 {
   if (!loaded_)
+  {
     log.warn("Trying to unload a not loaded smpfile!");
+  }
 
   frames_.clear();
   num_frames_ = 0;

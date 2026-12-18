@@ -49,6 +49,7 @@ public:
   uint32_t goods;
 
   static bool playerInfo;
+
 private:
   virtual void serializeObject(void);
 };
@@ -208,8 +209,8 @@ public:
 
   int16_t bitmapByteSize = 0;
 
-  char* bmpHeader = 0;
-  char* bitmap = 0;
+  char *bmpHeader = 0;
+  char *bitmap = 0;
 
   std::vector<std::string> aiNames;
   std::vector<std::string> cityNames;
@@ -255,7 +256,7 @@ public:
   uint32_t playerColor;
   float unknown1;
   std::vector<uint8_t> unknown2;
-  std::vector<uint8_t> unknown3;// found in Grand Theft Empires
+  std::vector<uint8_t> unknown3; // found in Grand Theft Empires
   std::vector<uint8_t> unknown4;
   int32_t unknown5;
 

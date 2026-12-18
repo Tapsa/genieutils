@@ -44,10 +44,14 @@ void ScnPlayerResources::serializeObject(void)
   {
     serialize<float>(ore);
     if (scn_internal_ver < 1.3f)
+    {
       serialize<float>(goods);
+    }
   }
   if (scn_internal_ver > 1.13f)
+  {
     serialize<float>(popLimit); // game forces range from 25 to 200, defaults to 75
+  }
 }
 
 ScnPlayerUnits::ScnPlayerUnits()
@@ -82,7 +86,9 @@ void ScnUnit::serializeObject(void)
   serialize<uint8_t>(state);
   serialize<float>(rotation);
   if (scn_ver != "1.14")
+  {
     serialize<int16_t>(initAnimationFrame);
+  }
   serialize<uint32_t>(garrisonedInID);
 }
 

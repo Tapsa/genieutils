@@ -16,7 +16,6 @@
     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-
 #ifndef GENIE_COLOR_H
 #define GENIE_COLOR_H
 
@@ -31,7 +30,6 @@ namespace genie
 class Color
 {
 public:
-
   //----------------------------------------------------------------------------
   /// Creates a basic black color (0, 0, 0, 255)
   //
@@ -43,9 +41,9 @@ public:
 
   virtual ~Color();
 
-  uint8_t r = 0; /// Red
-  uint8_t g = 0; /// Green
-  uint8_t b = 0; /// Blue
+  uint8_t r = 0;   /// Red
+  uint8_t g = 0;   /// Green
+  uint8_t b = 0;   /// Blue
   uint8_t a = 255; /// Alpha
 
   //Static members:

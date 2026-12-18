@@ -47,7 +47,7 @@ void SmxFile::serializeObject(void)
   {
     loadFile();
   }
-  else if (isOperation(OP_WRITE))// && loaded_)
+  else if (isOperation(OP_WRITE)) // && loaded_)
   {
     saveFile();
   }
@@ -91,7 +91,9 @@ void SmxFile::loadAndRelease(const char *fileName)
 void SmxFile::unload(void)
 {
   if (!loaded_)
+  {
     log.warn("Trying to unload a not loaded smxfile!");
+  }
 
   frames_.clear();
   num_frames_ = 0;

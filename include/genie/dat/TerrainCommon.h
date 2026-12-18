@@ -48,7 +48,7 @@ public:
   uint8_t Enabled = 0; //must be one or the game will crash
   uint8_t Random = 0;
 
-  virtual unsigned short getNameSize(void)=0;
+  virtual unsigned short getNameSize(void) = 0;
 
   /// Internal long name
   std::string Name = "";
@@ -62,13 +62,13 @@ public:
 
   uint8_t IsAnimated = 0;
   int16_t AnimationFrames = 0; // # of frames to animate through
-  int16_t PauseFames = 0; // # of frames to pause animation after last frame is drawn
-  float Interval = 0; // time between frames
+  int16_t PauseFames = 0;      // # of frames to pause animation after last frame is drawn
+  float Interval = 0;          // time between frames
   float PauseBetweenLoops = 0; // time to pause after last frame
-  int16_t Frame = 0; // the current frame (includes animation & pause frames)
-  int16_t DrawFrame = 0; // the current frame to draw
-  float AnimateLast = 0; // last time animation frame was changed
-  uint8_t FrameChanged = 0; // has the DrawFrame changed since terrain was drawn?
+  int16_t Frame = 0;           // the current frame (includes animation & pause frames)
+  int16_t DrawFrame = 0;       // the current frame to draw
+  float AnimateLast = 0;       // last time animation frame was changed
+  uint8_t FrameChanged = 0;    // has the DrawFrame changed since terrain was drawn?
   uint8_t Drawn = 0;
 };
 

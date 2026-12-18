@@ -45,17 +45,23 @@ void GraphicAngleSound::serializeObject(void)
   serialize<int16_t>(FrameNum);
   serialize<int16_t>(SoundID);
   if (gv >= GV_C4 && gv <= GV_LatestDE2)
+  {
     serialize<uint32_t>(WwiseSoundID);
+  }
 
   serialize<int16_t>(FrameNum2);
   serialize<int16_t>(SoundID2);
   if (gv >= GV_C4 && gv <= GV_LatestDE2)
+  {
     serialize<uint32_t>(WwiseSoundID2);
+  }
 
   serialize<int16_t>(FrameNum3);
   serialize<int16_t>(SoundID3);
   if (gv >= GV_C4 && gv <= GV_LatestDE2)
+  {
     serialize<uint32_t>(WwiseSoundID3);
+  }
 }
 
 }

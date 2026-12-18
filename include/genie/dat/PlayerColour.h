@@ -34,16 +34,16 @@ public:
 
   union
   {
-     int32_t ID = -1;
-     int16_t IdS16;
+    int32_t ID = -1;
+    int16_t IdS16;
   };
   union
   {
-     int32_t MinimapColour = 0;
-     uint8_t MinimapColorU8;
+    int32_t MinimapColour = 0;
+    uint8_t MinimapColorU8;
   };
 
-// AoE 2 variables
+  // AoE 2 variables
 
   int32_t PlayerColorBase = 0;
   int32_t UnitOutlineColor = 0;
@@ -55,7 +55,7 @@ public:
   /// Reference to PlayerColour, often itself
   int32_t StatisticsText = -1;
 
-// AoE 1 variables
+  // AoE 1 variables
 
   static const unsigned short NAME_SIZE = 30;
   std::string Name = "";

@@ -55,7 +55,7 @@ void Creatable::serializeObject(void)
   GameVersion gv = getGameVersion();
 
   serializeSub<ResourceCost>(ResourceCosts, 3);
-  
+
   if (gv >= GV_C29 && gv <= GV_LatestDE2)
   {
     int16_t train_location_count;
@@ -77,7 +77,7 @@ void Creatable::serializeObject(void)
 
       if (gv >= GV_AoKB)
       {
-        serialize<uint8_t>(HeroMode); // 10.49
+        serialize<uint8_t>(HeroMode);        // 10.49
         serialize<int32_t>(GarrisonGraphic); // 10.73
 
         if (gv <= GV_LatestDE2 && gv >= GV_C13)

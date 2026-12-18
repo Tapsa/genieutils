@@ -30,7 +30,7 @@ namespace genie
 
 struct MapPoint
 {
-    int32_t x, y;
+  int32_t x, y;
 };
 
 class TriggerCondition : public ISerializable
@@ -41,8 +41,8 @@ public:
 
   int32_t type = 0;
   int32_t usedVariables = 0; //always = 0x10 (for internal use)
-  int32_t amount = -1; //of objects, difficult level
-  int32_t resource = -1; //resource type (see constants below)
+  int32_t amount = -1;       //of objects, difficult level
+  int32_t resource = -1;     //resource type (see constants below)
   int32_t setObject = -1;
   int32_t nextObject = -1;
   int32_t object = -1;
@@ -84,11 +84,11 @@ public:
   int32_t trigger = -1;
   MapPoint location = {-1, -1};
   MapPoint areaFrom = {-1, -1}; //lower-left corner of area
-  MapPoint areaTo = {-1, -1}; //upper-right corner
+  MapPoint areaTo = {-1, -1};   //upper-right corner
   int32_t objectGroup = -1;
   int32_t objectType = -1; //Civilian, Military, Building, Other
   int32_t instructionPanel = -1;
-  std::string message = "";	//Instructions/Chat
+  std::string message = ""; //Instructions/Chat
   std::string soundFile = "";
   std::vector<int32_t> selectedUnits;
 

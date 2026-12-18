@@ -84,7 +84,10 @@ public:
   /// Set slp file position inside the stream. It's necesarry for calculating
   /// file offsets.
   //
-  inline void setSlpFilePos(std::streampos pos) { slp_file_pos_ = pos; }
+  inline void setSlpFilePos(std::streampos pos)
+  {
+    slp_file_pos_ = pos;
+  }
 
   //----------------------------------------------------------------------------
   /// Loads header data. The headers of frames are stored after the header of
@@ -131,36 +134,69 @@ public:
   //----------------------------------------------------------------------------
   /// Get image's width.
   //
-  inline uint32_t getWidth(void) const { return full_width_; }
-  inline uint32_t getMainLayerWidth(void) const { return width_; }
+  inline uint32_t getWidth(void) const
+  {
+    return full_width_;
+  }
+  inline uint32_t getMainLayerWidth(void) const
+  {
+    return width_;
+  }
 
   //----------------------------------------------------------------------------
   /// Get image's height.
   //
-  inline uint32_t getHeight(void) const { return full_height_; }
+  inline uint32_t getHeight(void) const
+  {
+    return full_height_;
+  }
 
   //----------------------------------------------------------------------------
   /// Get image's hotspot x.
   //
-  inline int32_t getHotspotX(void) const { return full_hotspot_x_; }
+  inline int32_t getHotspotX(void) const
+  {
+    return full_hotspot_x_;
+  }
 
   //----------------------------------------------------------------------------
   /// Get image's hotspot y.
   //
-  inline int32_t getHotspotY(void) const { return full_hotspot_y_; }
+  inline int32_t getHotspotY(void) const
+  {
+    return full_hotspot_y_;
+  }
 
-  inline int32_t getMainLayerOffsetX(void) const { return offset_x_; }
-  inline int32_t getMainLayerOffsetY(void) const { return offset_y_; }
-  inline int32_t getShadowLayerOffsetX(void) const { return shadow_offset_x_; }
-  inline int32_t getShadowLayerOffsetY(void) const { return shadow_offset_y_; }
+  inline int32_t getMainLayerOffsetX(void) const
+  {
+    return offset_x_;
+  }
+  inline int32_t getMainLayerOffsetY(void) const
+  {
+    return offset_y_;
+  }
+  inline int32_t getShadowLayerOffsetX(void) const
+  {
+    return shadow_offset_x_;
+  }
+  inline int32_t getShadowLayerOffsetY(void) const
+  {
+    return shadow_offset_y_;
+  }
 
   void findMaximumExtents(void);
   void setSize(const uint32_t width, const uint32_t height);
   void enlarge(const uint32_t width, const uint32_t height, const int32_t offset_x, const int32_t offset_y);
   void enlargeForMerge(const SlpFrame &frame, int32_t &os_x, int32_t &os_y);
 
-  inline uint32_t getProperties(void) const { return properties_; }
-  inline uint32_t getPaletteOffset(void) const { return palette_offset_; }
+  inline uint32_t getProperties(void) const
+  {
+    return properties_;
+  }
+  inline uint32_t getPaletteOffset(void) const
+  {
+    return palette_offset_;
+  }
   bool is32bit(void) const;
 
   SlpFrameData img_data;
@@ -213,10 +249,8 @@ private:
   /// @param count how many pixels should be read
   /// @param player_col if true, pixel will be written to player color image
   //
-  void readPixelsToImage(uint32_t row, uint32_t &col, uint32_t count,
-                         bool player_col = false);
-  void readPixelsToImage32(uint32_t row, uint32_t &col, uint32_t count,
-                         uint8_t special = 0);
+  void readPixelsToImage(uint32_t row, uint32_t &col, uint32_t count, bool player_col = false);
+  void readPixelsToImage32(uint32_t row, uint32_t &col, uint32_t count, uint8_t special = 0);
   void readPixelsToSpecialShadow(uint32_t row, uint32_t &col, uint32_t count);
 
   //----------------------------------------------------------------------------
@@ -228,10 +262,8 @@ private:
   /// @param color color to set
   /// @param player_col if true, pixel will be written to player color image
   //
-  void setPixelsToColor(uint32_t row, uint32_t &col, uint32_t count,
-                        bool player_col = false);
-  void setPixelsToColor32(uint32_t row, uint32_t &col, uint32_t count,
-                        bool player_col = false);
+  void setPixelsToColor(uint32_t row, uint32_t &col, uint32_t count, bool player_col = false);
+  void setPixelsToColor32(uint32_t row, uint32_t &col, uint32_t count, bool player_col = false);
   void setPixelsToSpecialShadow(uint32_t row, uint32_t &col, uint32_t count);
 
   //----------------------------------------------------------------------------
@@ -261,7 +293,8 @@ private:
     CNT_SHADOW
   };
   void handleColors(cnt_type count_type, uint32_t row, uint32_t col, uint32_t count, std::vector<uint8_t> &commands);
-  void handleSpecial(uint8_t cmd, uint32_t row, uint32_t col, uint32_t count, uint32_t pixs, std::vector<uint8_t> &commands);
+  void handleSpecial(
+    uint8_t cmd, uint32_t row, uint32_t col, uint32_t count, uint32_t pixs, std::vector<uint8_t> &commands);
   void pushPixelsToBuffer(uint32_t row, uint32_t col, uint32_t count, std::vector<uint8_t> &commands);
 };
 

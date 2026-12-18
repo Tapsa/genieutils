@@ -46,17 +46,25 @@ void Graphic::setGameVersion(GameVersion gv)
 unsigned short Graphic::getNameSize()
 {
   if (getGameVersion() < GV_SWGB)
+  {
     return 21;
+  }
   else
+  {
     return 25;
+  }
 }
 
 unsigned short Graphic::getName2Size()
 {
   if (getGameVersion() < GV_SWGB)
+  {
     return 13;
+  }
   else
+  {
     return 25;
+  }
 }
 
 void Graphic::serializeObject(void)
@@ -91,7 +99,7 @@ void Graphic::serializeObject(void)
   {
     serialize<int32_t>(SLP);
   }
-  serialize<uint8_t>(IsLoaded); // Unused
+  serialize<uint8_t>(IsLoaded);     // Unused
   serialize<uint8_t>(OldColorFlag); // Unused
   serialize<uint8_t>(Layer);
   serialize<int16_t>(PlayerColor);
@@ -119,7 +127,9 @@ void Graphic::serializeObject(void)
   serialize<uint8_t>(MirroringMode);
 
   if (gv >= GV_AoKB) // 10.72
+  {
     serialize<uint8_t>(EditorFlag); // A sprite editor thing
+  }
 
   serializeSub<GraphicDelta>(Deltas, delta_count);
 
@@ -127,15 +137,13 @@ void Graphic::serializeObject(void)
   {
     if (isOperation(OP_WRITE) && AngleSounds.size() != AngleCount)
     {
-      std::cerr << "Warning: Size mismatch between angle sounds and angles!"
-                << std::endl;
+      std::cerr << "Warning: Size mismatch between angle sounds and angles!" << std::endl;
       //Be naughty and force the size to be correct.
       AngleSounds.resize(AngleCount, AngleSounds.front());
     }
 
     serializeSub<GraphicAngleSound>(AngleSounds, AngleCount);
   }
-
 }
 
 }

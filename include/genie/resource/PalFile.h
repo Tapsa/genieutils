@@ -17,7 +17,6 @@
     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-
 #ifndef GENIE_PALFILE_H
 #define GENIE_PALFILE_H
 
@@ -35,7 +34,7 @@ namespace genie
 /// a pixel whose color is determined externally.
 struct XY
 {
-  XY(uint32_t x, uint32_t y) :x(x), y(y)
+  XY(uint32_t x, uint32_t y) : x(x), y(y)
   {
   }
   uint32_t x;
@@ -51,7 +50,7 @@ inline bool operator<(const XY &l, const XY &r)
 /// a pixel whose color is determined externally.
 struct XY16
 {
-  XY16(uint16_t x, uint16_t y) :x(x), y(y)
+  XY16(uint16_t x, uint16_t y) : x(x), y(y)
   {
   }
   uint16_t x;
@@ -67,8 +66,7 @@ inline bool operator<(const XY16 &l, const XY16 &r)
 /// a color pixel and the palette index for the color.
 struct ColorXY
 {
-  ColorXY(uint32_t x, uint32_t y, uint32_t index) :
-    x(x), y(y), index(index)
+  ColorXY(uint32_t x, uint32_t y, uint32_t index) : x(x), y(y), index(index)
   {
   }
   uint32_t x;
@@ -85,8 +83,7 @@ inline bool operator<(const ColorXY &l, const ColorXY &r)
 /// a color pixel and the palette index for the color.
 struct ColorXY16
 {
-  ColorXY16(uint16_t x, uint16_t y, uint16_t index) :
-    x(x), y(y), index(index)
+  ColorXY16(uint16_t x, uint16_t y, uint16_t index) : x(x), y(y), index(index)
   {
   }
   uint16_t x;
@@ -103,8 +100,7 @@ inline bool operator<(const ColorXY16 &l, const ColorXY16 &r)
 /// a color pixel and the palette index for the color.
 struct Color8XY16
 {
-  Color8XY16(uint16_t x, uint16_t y, uint8_t index) :
-    x(x), y(y), index(index)
+  Color8XY16(uint16_t x, uint16_t y, uint8_t index) : x(x), y(y), index(index)
   {
   }
   uint16_t x;
@@ -143,7 +139,7 @@ public:
   /// @param index index of color in palette
   /// @return color object
   //
-  Color& operator[](uint16_t index);
+  Color &operator[](uint16_t index);
   std::vector<Color> getColors(void) const;
 
   //----------------------------------------------------------------------------
@@ -157,8 +153,8 @@ public:
   /// TODO: Somethings wrong...
   //
   virtual size_t objectSize(void);
-private:
 
+private:
   static Logger &log;
 
   std::vector<Color> colors_;

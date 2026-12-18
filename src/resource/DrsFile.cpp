@@ -29,7 +29,7 @@
 namespace genie
 {
 
-Logger& DrsFile::log = Logger::getLogger("freeaoe.DrsFile");
+Logger &DrsFile::log = Logger::getLogger("freeaoe.DrsFile");
 
 //------------------------------------------------------------------------------
 DrsFile::DrsFile()
@@ -78,7 +78,7 @@ PalFilePtr DrsFile::getPalFile(uint32_t id)
 }
 
 //------------------------------------------------------------------------------
-unsigned char* DrsFile::getWavPtr(uint32_t id)
+unsigned char *DrsFile::getWavPtr(uint32_t id)
 {
   auto i = wav_offsets_.find(id);
 
@@ -97,7 +97,7 @@ unsigned char* DrsFile::getWavPtr(uint32_t id)
 #endif
     getIStream()->seekg(std::streampos(i->second));
     wav_file_.resize(size + 8);
-    for (auto &pos: wav_file_)
+    for (auto &pos : wav_file_)
     {
       pos = read<uint8_t>();
     }
@@ -120,9 +120,13 @@ void DrsFile::serializeObject(void)
 unsigned int DrsFile::getCopyRightHeaderSize(void) const
 {
   if (getGameVersion() >= GV_SWGB)
+  {
     return 0x3C;
+  }
   else
+  {
     return 0x28;
+  }
 }
 
 //------------------------------------------------------------------------------
@@ -147,7 +151,9 @@ std::string DrsFile::getSoundTableHeader(void) const
 void DrsFile::loadHeader()
 {
   if (header_loaded_)
+  {
     log.warn("Trying to load header again!");
+  }
   else
   {
     std::string copy_right = readString(getCopyRightHeaderSize());
@@ -175,7 +181,7 @@ void DrsFile::loadHeader()
       {
         uint32_t id = read<uint32_t>();
         uint32_t pos = read<uint32_t>();
-        /*uint32_t len =*/ read<uint32_t>();
+        /*uint32_t len =*/read<uint32_t>();
 
         if (table_types_[i].compare(getSlpTableHeader()) == 0)
         {

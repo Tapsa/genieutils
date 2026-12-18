@@ -31,14 +31,14 @@ Logger::LogLevel Logger::LOG_LEVEL = L_OFF;
 std::ostream *Logger::global_out_ = &std::cout;
 
 //------------------------------------------------------------------------------
-Logger& Logger::getRootLogger(void)
+Logger &Logger::getRootLogger(void)
 {
   static Logger l;
   return l;
 }
 
 //------------------------------------------------------------------------------
-Logger& Logger::getLogger(std::string name)
+Logger &Logger::getLogger(std::string name)
 {
   return getRootLogger();
 }
@@ -54,7 +54,7 @@ void Logger::setGlobalOutputStream(std::ostream &ostream)
   global_out_ = &ostream;
 }
 
-std::ostream* Logger::getGlobalOutputStream(void)
+std::ostream *Logger::getGlobalOutputStream(void)
 {
   return global_out_;
 }
@@ -68,7 +68,6 @@ Logger::Logger()
 //------------------------------------------------------------------------------
 Logger::~Logger()
 {
-
 }
 
 //------------------------------------------------------------------------------
@@ -92,9 +91,13 @@ void Logger::log(Logger::LogLevel loglevel, va_list args, const char *msg)
   vsnprintf(msgBuf, 1024, msg, args);
 
   if (out_)
+  {
     *out_ << getLogLevelName(loglevel) << ": " << msgBuf << std::endl;
+  }
   else
+  {
     *global_out_ << getLogLevelName(loglevel) << ": " << msgBuf << std::endl;
+  }
 }
 
 //------------------------------------------------------------------------------
@@ -155,17 +158,9 @@ void Logger::debug(const char *msg, ...)
 //------------------------------------------------------------------------------
 std::string Logger::getLogLevelName(Logger::LogLevel loglevel)
 {
-  static const std::string LOG_LEVEL_NAMES[] = {
-    "Info   ",  //LINFO
-    "Debug  ",
-    "Warning",
-    "ERROR  ",
-    "FATAL  ",
-    "Off    "   //LOFF
-  };
+  static const std::string LOG_LEVEL_NAMES[] = {"Info   ", "Debug  ", "Warning", "ERROR  ", "FATAL  ", "Off    "};
 
   return LOG_LEVEL_NAMES[loglevel];
 }
 
 }
-

@@ -9,8 +9,8 @@ class QueueLocation : public ISerializable
 {
 public:
   QueueLocation() = default;
-  QueueLocation(int16_t LocationID, int16_t QueueTime, uint8_t ButtonID, int32_t HotKeyID)
-    : LocationID(LocationID), QueueTime(QueueTime), ButtonID(ButtonID), HotKeyID(HotKeyID)
+  QueueLocation(int16_t LocationID, int16_t QueueTime, uint8_t ButtonID, int32_t HotKeyID) :
+    LocationID(LocationID), QueueTime(QueueTime), ButtonID(ButtonID), HotKeyID(HotKeyID)
   {
   }
 

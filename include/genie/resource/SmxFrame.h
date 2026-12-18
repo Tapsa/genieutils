@@ -85,31 +85,64 @@ public:
   //----------------------------------------------------------------------------
   /// Get image's width.
   //
-  inline uint32_t getWidth(void) const { return width_; }
+  inline uint32_t getWidth(void) const
+  {
+    return width_;
+  }
 
   //----------------------------------------------------------------------------
   /// Get image's height.
   //
-  inline uint32_t getHeight(void) const { return height_; }
+  inline uint32_t getHeight(void) const
+  {
+    return height_;
+  }
 
-  inline uint32_t getMainLayerWidth(void) const { return main_layer_.width; }
+  inline uint32_t getMainLayerWidth(void) const
+  {
+    return main_layer_.width;
+  }
 
   //----------------------------------------------------------------------------
   /// Get image's hotspot x.
   //
-  inline int32_t getHotspotX(void) const { return hotspot_x_; }
+  inline int32_t getHotspotX(void) const
+  {
+    return hotspot_x_;
+  }
 
   //----------------------------------------------------------------------------
   /// Get image's hotspot y.
   //
-  inline int32_t getHotspotY(void) const { return hotspot_y_; }
+  inline int32_t getHotspotY(void) const
+  {
+    return hotspot_y_;
+  }
 
-  inline int32_t getMainLayerOffsetX(void) const { return main_layer_.offset_x; }
-  inline int32_t getMainLayerOffsetY(void) const { return main_layer_.offset_y; }
-  inline int32_t getShadowLayerOffsetX(void) const { return shadow_layer_.offset_x; }
-  inline int32_t getShadowLayerOffsetY(void) const { return shadow_layer_.offset_y; }
-  inline int32_t getOutlineLayerOffsetX(void) const { return outline_layer_.offset_x; }
-  inline int32_t getOutlineLayerOffsetY(void) const { return outline_layer_.offset_y; }
+  inline int32_t getMainLayerOffsetX(void) const
+  {
+    return main_layer_.offset_x;
+  }
+  inline int32_t getMainLayerOffsetY(void) const
+  {
+    return main_layer_.offset_y;
+  }
+  inline int32_t getShadowLayerOffsetX(void) const
+  {
+    return shadow_layer_.offset_x;
+  }
+  inline int32_t getShadowLayerOffsetY(void) const
+  {
+    return shadow_layer_.offset_y;
+  }
+  inline int32_t getOutlineLayerOffsetX(void) const
+  {
+    return outline_layer_.offset_x;
+  }
+  inline int32_t getOutlineLayerOffsetY(void) const
+  {
+    return outline_layer_.offset_y;
+  }
 
   void findMaximumExtents(void);
 

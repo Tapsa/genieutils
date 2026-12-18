@@ -67,7 +67,7 @@ public:
   //
   PalFilePtr getPalFile(uint32_t id);
 
-  unsigned char* getWavPtr(uint32_t id);
+  unsigned char *getWavPtr(uint32_t id);
 
 private:
   static Logger &log;
@@ -92,7 +92,7 @@ private:
   std::string getBinaryTableHeader(void) const;
   std::string getSoundTableHeader(void) const;
 
-   //----------------------------------------------------------------------------
+  //----------------------------------------------------------------------------
   /// Loads table and resource headers.
   //
   void loadHeader();

@@ -33,9 +33,7 @@ namespace unit
 class BuildingAnnex : public ISerializable
 {
 public:
-  BuildingAnnex() {}
-  virtual ~BuildingAnnex() {}
-  virtual void setGameVersion(GameVersion gv)
+  void setGameVersion(GameVersion gv) override
   {
     ISerializable::setGameVersion(gv);
   }
@@ -44,7 +42,7 @@ public:
   std::pair<float, float> Misplacement = {0.f, 0.f};
 
 private:
-  virtual void serializeObject(void)
+  void serializeObject(void) override
   {
     serialize<int16_t>(UnitID);
     serializePair<float>(Misplacement);

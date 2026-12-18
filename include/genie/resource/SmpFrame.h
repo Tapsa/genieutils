@@ -69,22 +69,34 @@ public:
   //----------------------------------------------------------------------------
   /// Get image's width.
   //
-  inline uint32_t getWidth(void) const { return width_; }
+  inline uint32_t getWidth(void) const
+  {
+    return width_;
+  }
 
   //----------------------------------------------------------------------------
   /// Get image's height.
   //
-  inline uint32_t getHeight(void) const { return height_; }
+  inline uint32_t getHeight(void) const
+  {
+    return height_;
+  }
 
   //----------------------------------------------------------------------------
   /// Get image's hotspot x.
   //
-  inline int32_t getHotspotX(void) const { return hotspot_x_; }
+  inline int32_t getHotspotX(void) const
+  {
+    return hotspot_x_;
+  }
 
   //----------------------------------------------------------------------------
   /// Get image's hotspot y.
   //
-  inline int32_t getHotspotY(void) const { return hotspot_y_; }
+  inline int32_t getHotspotY(void) const
+  {
+    return hotspot_y_;
+  }
 
   //----------------------------------------------------------------------------
   /// Get the hotspot of the frame. The Hotspot is the isometric center of

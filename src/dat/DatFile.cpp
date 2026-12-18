@@ -110,7 +110,9 @@ void DatFile::serializeObject(void)
   else if (getGameVersion() == GV_Tapsa)
   {
     if ("VER 4.5" == FileVersion)
+    {
       setGameVersion(GV_T8);
+    }
     else
     {
       std::cout << "Unsupported version " << FileVersion;
@@ -155,7 +157,9 @@ void DatFile::serializeObject(void)
   serialize<int32_t>(FloatPtrTerrainTables, count16);
 
   if (gv >= GV_AoKA)
+  {
     serialize<int32_t>(TerrainPassGraphicPointers, count16);
+  }
 
   TerrainRestriction::setTerrainCount(TerrainsUsed1);
   serializeSub<TerrainRestriction>(TerrainRestrictions, count16);
@@ -163,14 +167,18 @@ void DatFile::serializeObject(void)
   serializeSize<int16_t>(count16, PlayerColours.size());
 
   if (verbose_)
+  {
     std::cout << "PlayerColours: " << count16 << std::endl;
+  }
 
   serializeSub<PlayerColour>(PlayerColours, count16);
 
   serializeSize<int16_t>(count16, Sounds.size());
 
   if (verbose_)
+  {
     std::cout << "Sounds: " << count16 << std::endl;
+  }
 
   serializeSub<Sound>(Sounds, count16);
 
@@ -207,7 +215,9 @@ void DatFile::serializeObject(void)
   serializeSize<int32_t>(count32, Effects.size());
 
   if (verbose_)
+  {
     std::cout << "Effects: " << count32 << std::endl;
+  }
 
   serializeSub<Effect>(Effects, count32);
 
@@ -222,7 +232,9 @@ void DatFile::serializeObject(void)
     serializeSize<int32_t>(count32, UnitHeaders.size());
 
     if (verbose_)
+    {
       std::cout << "Units: " << count32 << std::endl;
+    }
 
     serializeSub<UnitHeader>(UnitHeaders, count32);
   }
@@ -230,17 +242,23 @@ void DatFile::serializeObject(void)
   serializeSize<int16_t>(count16, Civs.size());
 
   if (verbose_)
+  {
     std::cout << "Civs: " << count16 << std::endl;
+  }
 
   serializeSub<Civ>(Civs, count16);
 
   if (gv >= GV_SWGB)
+  {
     serialize<uint8_t>(TechsStartMarker);
+  }
 
   serializeSize<int16_t>(count16, Techs.size());
 
   if (verbose_)
+  {
     std::cout << "Techs: " << count16 << std::endl;
+  }
 
   serializeSub<Tech>(Techs, count16);
 
@@ -251,7 +269,9 @@ void DatFile::serializeObject(void)
   }
 
   if (gv >= GV_SWGB)
+  {
     serialize<uint8_t>(TechsEndMarker);
+  }
 
   if (gv >= GV_AoKA) // 9.38
   {

@@ -41,8 +41,8 @@ public:
   /// @param obj object that calls compressors methods
   //
   Compressor(ISerializable *obj);
-  Compressor(const Compressor&) = delete;
-  Compressor& operator=(const Compressor&) = delete;
+  Compressor(const Compressor &) = delete;
+  Compressor &operator=(const Compressor &) = delete;
 
   //----------------------------------------------------------------------------
   virtual ~Compressor();

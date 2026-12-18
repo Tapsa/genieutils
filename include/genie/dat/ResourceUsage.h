@@ -30,15 +30,10 @@ namespace genie
 /// It is a template class because different objects need different datatypes
 /// for ResourceUsage members.
 //
-template<typename T, typename A, typename E>
-class ResourceUsage : public ISerializable
+template <typename T, typename A, typename E> class ResourceUsage : public ISerializable
 {
 public:
-  ResourceUsage() {}
-
-  virtual ~ResourceUsage() {}
-
-  virtual void setGameVersion(GameVersion gv)
+  void setGameVersion(GameVersion gv) override
   {
     ISerializable::setGameVersion(gv);
   }
@@ -53,7 +48,7 @@ public:
   E Flag = 0;
 
 private:
-  virtual void serializeObject(void)
+  void serializeObject(void) override
   {
     serialize<T>(Type);
     serialize<A>(Amount);

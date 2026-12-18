@@ -91,15 +91,15 @@ public:
 
   union
   {
-     /// ID of the name string stored in the language.dll file
-     int32_t LanguageDLLName = 5000;
-     int16_t LanguageDLLNameU16;
+    /// ID of the name string stored in the language.dll file
+    int32_t LanguageDLLName = 5000;
+    int16_t LanguageDLLNameU16;
   };
   union
   {
-     /// ID of the name string stored in the language.dll file
-     int32_t LanguageDLLCreation = 6000;
-     int16_t LanguageDLLCreationU16;
+    /// ID of the name string stored in the language.dll file
+    int32_t LanguageDLLCreation = 6000;
+    int16_t LanguageDLLCreationU16;
   };
 
   /// Class that gives certain properties
@@ -148,7 +148,7 @@ public:
   /// If true, unit can not be placed in the editor
   uint8_t HideInEditor = 0;
 
-  int16_t OldPortraitPict = -1;         // Always -1
+  int16_t OldPortraitPict = -1; // Always -1
 
   uint8_t Enabled = 1;
   uint8_t Disabled = 0;
@@ -199,7 +199,7 @@ public:
    */
   uint8_t MinimapMode = 0;
 
-  uint8_t InterfaceKind = 0;// Page for Build button: 2 = Page 1, 10 = Page 2, ?11 = Page 3?
+  uint8_t InterfaceKind = 0; // Page for Build button: 2 = Page 1, 10 = Page 2, ?11 = Page 3?
   float MultipleAttributeMode = 0;
   uint8_t MinimapColor = 0;
   int32_t LanguageDLLHelp = 105000;
@@ -260,11 +260,10 @@ public:
   uint8_t MinTechLevel = -1;
 
   int16_t CopyID = -1;
-  int16_t BaseID = -1;//not in aoe/ror
+  int16_t BaseID = -1; //not in aoe/ror
   int16_t TelemetryID = -1;
 
-//      Type 20+
-
+  // Type 20+
   float Speed = 0;
 
   unit::DeadFish DeadFish;

@@ -39,23 +39,38 @@ public:
 
   /// Check if the sprite is of SLP format.
   /// @return true if the sprite is of SLP format.
-  virtual bool isSLP(void) const { return false; }
+  virtual bool isSLP(void) const
+  {
+    return false;
+  }
 
   /// Check if the sprite is of SMP format.
   /// @return true if the sprite is of SMP format.
-  virtual bool isSMP(void) const { return false; }
+  virtual bool isSMP(void) const
+  {
+    return false;
+  }
 
   /// Check if the sprite is of SMX format.
   /// @return true if the sprite is of SMX format.
-  virtual bool isSMX(void) const { return false; }
+  virtual bool isSMX(void) const
+  {
+    return false;
+  }
 
   /// Check if the sprite is of SLD format.
   /// @return true if the sprite is of SLD format.
-  virtual bool isSLD(void) const { return false; }
+  virtual bool isSLD(void) const
+  {
+    return false;
+  }
 
   /// Return approximate size in memory.
   /// @return bytes of memory consumed.
-  size_t getSizeInMemory(void) const { return size_in_memory_; }
+  size_t getSizeInMemory(void) const
+  {
+    return size_in_memory_;
+  }
 
 protected:
   size_t size_in_memory_ = 0;

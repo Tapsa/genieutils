@@ -48,7 +48,7 @@ void Type50::serializeObject(void)
 {
   GameVersion gv = getGameVersion();
   if (gv < GV_TC // 11.52
-  && (gv > GV_LatestTap || gv < GV_T3))
+    && (gv > GV_LatestTap || gv < GV_T3))
   {
     serialize<uint8_t>(BaseArmorU8);
     BaseArmor = BaseArmorU8;
@@ -82,7 +82,9 @@ void Type50::serializeObject(void)
   serialize<float>(MinRange);
 
   if (gv >= GV_AoKB) // 10.36
+  {
     serialize<float>(AccuracyDispersion);
+  }
 
   serialize<int16_t>(AttackGraphic);
   if (gv >= GV_AoEB) // 7.01

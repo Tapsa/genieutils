@@ -53,7 +53,9 @@ void Sound::serializeObject(void)
   {
     serialize<int32_t>(CacheTime);
     if (gv >= GV_T8 && gv <= GV_LatestTap || gv >= GV_C11 && gv <= GV_LatestDE2)
+    {
       serialize<int16_t>(TotalProbability);
+    }
   }
 
   serializeSub<SoundItem>(Items, file_count);

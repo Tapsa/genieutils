@@ -32,25 +32,21 @@ namespace genie
 
 const char *LangFile::CONV_DEFAULT_CHARSET = "UTF-8";
 
-Logger& LangFile::log = Logger::getLogger("freeaoe.DrsFile");
+Logger &LangFile::log = Logger::getLogger("freeaoe.DrsFile");
 
 //------------------------------------------------------------------------------
-PcrioError::PcrioError(int error) :
-  std::ios::failure(pcr_error_message((pcr_error_code)error)), error_(error)
+PcrioError::PcrioError(int error) : std::ios::failure(pcr_error_message((pcr_error_code)error)), error_(error)
 {
 }
 
 //------------------------------------------------------------------------------
 void PcrioError::check(int error)
 {
-  switch(error)
+  switch (error)
   {
-    case PCR_ERROR_NONE:
-      return;
-    case PCR_ERROR_BAD_ALLOC:
-      throw std::bad_alloc();
-    default:
-      throw PcrioError(error);
+    case PCR_ERROR_NONE:      return;
+    case PCR_ERROR_BAD_ALLOC: throw std::bad_alloc();
+    default:                  throw PcrioError(error);
   }
 }
 
@@ -72,13 +68,19 @@ LangFile::LangFile()
 LangFile::~LangFile()
 {
   if (toDefaultCharsetCd_)
+  {
     iconv_close(toDefaultCharsetCd_);
+  }
 
   if (fromDefaultCharsetCd_)
+  {
     iconv_close(fromDefaultCharsetCd_);
+  }
 
   if (pfile_)
+  {
     pcr_free(pfile_);
+  }
 }
 
 //------------------------------------------------------------------------------
@@ -92,7 +94,9 @@ void LangFile::load(const char *filename)
   log.info("Loading \"%s\"", filename);
 
   if (pfile_)
+  {
     pcr_free(pfile_);
+  }
 
   pfile_ = pcr_read_file(filename, &errorCode_);
 
@@ -109,18 +113,23 @@ void LangFile::load(const char *filename)
     const struct language_info_array *linfos = pcr_get_language_info(pfile_);
 
     if (linfos->count == 0)
+    {
       throw std::string("Not supported: There are no resources in dll file");
+    }
 
     struct language_info *linfo = &linfos->array[0];
 
     // Get most common language desc
-    for (unsigned int i=1; i<linfos->count; i++)
+    for (unsigned int i = 1; i < linfos->count; i++)
+    {
       if (linfo->item_count < linfos->array[i].item_count)
+      {
         linfo = &linfos->array[i];
+      }
+    }
 
     defaultCultureId_ = linfo->lang.id;
     defaultCodepage_ = linfo->lang.codepage;
-
   }
   else
   {
@@ -141,7 +150,7 @@ void LangFile::load(const char *filename)
 
     std::cout << cName.str().c_str() << std::endl;
 
-    if (toDefaultCharsetCd_ == (iconv_t) - 1 || fromDefaultCharsetCd_ == (iconv_t)-1)
+    if (toDefaultCharsetCd_ == (iconv_t)-1 || fromDefaultCharsetCd_ == (iconv_t)-1)
     {
       log.error("Can't open default converter");
       throw IconvError("Can't open default converter.");
@@ -155,8 +164,9 @@ void LangFile::saveAs(const char *filename)
   pcr_error_code errorCode = PCR_ERROR_NONE;
 
   if (pfile_ == 0)
-    throw std::ios_base::failure("Save: Can't save unloaded file: "
-                                 + std::string(filename));
+  {
+    throw std::ios_base::failure("Save: Can't save unloaded file: " + std::string(filename));
+  }
 
   pcr_write_file(filename, pfile_, &errorCode);
 
@@ -193,7 +203,9 @@ std::string LangFile::getString(unsigned int id)
     log.info("Codepage differs, loading converter for cp [%d]", codepage);
   }
   else
+  {
     codepage = defaultCodepage_;
+  }
 
   decodedStr = convertFrom(encodedStr, defaultCodepage_);
 
@@ -222,8 +234,10 @@ void LangFile::setString(unsigned int id, std::string str)
   int err = pcr_set_stringC(pfile_, id, lang, encodedStr.c_str());
 
   if (err > 0)
+  {
     PcrioError::check(err);
-  else if (err == -1)   // wrong codepage
+  }
+  else if (err == -1) // wrong codepage
   {
     log.info("Trying to rewrite string converted to wrong codepage");
 
@@ -244,7 +258,9 @@ void LangFile::setDefaultCharset(const char *charset)
 void LangFile::unload(void)
 {
   if (pfile_)
+  {
     pcr_free(pfile_);
+  }
 
   pfile_ = 0;
 }
@@ -256,10 +272,14 @@ std::string LangFile::convertTo(std::string in, uint32_t codepage)
   std::string encodedStr;
 
   if (codepage == 0)
+  {
     return in;
+  }
 
   if (codepage == defaultCodepage_)
+  {
     cd = fromDefaultCharsetCd_;
+  }
   else
   {
 
@@ -269,8 +289,7 @@ std::string LangFile::convertTo(std::string in, uint32_t codepage)
 
     if ((cd = iconv_open(conv_name.str().c_str(), systemDefaultCharset_.c_str())) == (iconv_t)(-1))
     {
-      std::string error = "Cannot open converter from " + systemDefaultCharset_ +
-                          " to " + conv_name.str();
+      std::string error = "Cannot open converter from " + systemDefaultCharset_ + " to " + conv_name.str();
 
       throw error;
     }
@@ -279,7 +298,9 @@ std::string LangFile::convertTo(std::string in, uint32_t codepage)
   encodedStr = convert(cd, in);
 
   if (codepage != defaultCodepage_)
+  {
     iconv_close(cd);
+  }
 
   return encodedStr;
 }
@@ -291,10 +312,14 @@ std::string LangFile::convertFrom(std::string in, uint32_t codepage)
   std::string decodedStr;
 
   if (codepage == 0)
+  {
     return in;
+  }
 
   if (codepage == defaultCodepage_)
+  {
     cd = toDefaultCharsetCd_;
+  }
   else
   {
 
@@ -304,8 +329,7 @@ std::string LangFile::convertFrom(std::string in, uint32_t codepage)
 
     if ((cd = iconv_open(systemDefaultCharset_.c_str(), conv_name.str().c_str())) == (iconv_t)(-1))
     {
-      std::string error = "Cannot open converter from " + conv_name.str() +
-                          " to " + systemDefaultCharset_;
+      std::string error = "Cannot open converter from " + conv_name.str() + " to " + systemDefaultCharset_;
 
       throw error;
     }
@@ -314,7 +338,9 @@ std::string LangFile::convertFrom(std::string in, uint32_t codepage)
   decodedStr = convert(cd, in);
 
   if (codepage != defaultCodepage_)
+  {
     iconv_close(cd);
+  }
 
   return decodedStr;
 }
@@ -324,11 +350,11 @@ std::string LangFile::convert(iconv_t cd, std::string input)
 {
   size_t inleft = input.size();
   char *inbuf = new char[inleft];
-  #ifdef _WIN32
+#ifdef _WIN32
   const char *inptr = inbuf;
-  #else
+#else
   char *inptr = inbuf;
-  #endif
+#endif
 
   char buf[CONV_BUF_SIZE];
   size_t outleft = CONV_BUF_SIZE, iconv_value = 0;
@@ -344,7 +370,7 @@ std::string LangFile::convert(iconv_t cd, std::string input)
 
     if (iconv_value == (size_t)-1)
     {
-      if(errno == E2BIG)
+      if (errno == E2BIG)
       {
         decodedStr += std::string(buf, CONV_BUF_SIZE);
         outleft = CONV_BUF_SIZE;
@@ -357,10 +383,15 @@ std::string LangFile::convert(iconv_t cd, std::string input)
 
         std::string error("Error in converting characters: ");
 
-        if(errno == EILSEQ)
+        if (errno == EILSEQ)
+        {
           error += "EILSEQ";
-        if(errno == EINVAL)
+        }
+
+        if (errno == EINVAL)
+        {
           error += "EINVAL";
+        }
 
         log.error("%s", error.c_str());
 
@@ -368,8 +399,9 @@ std::string LangFile::convert(iconv_t cd, std::string input)
       }
     }
     else
+    {
       decodedStr += std::string(buf, CONV_BUF_SIZE - outleft);
-
+    }
   }
 
   delete[] inbuf;

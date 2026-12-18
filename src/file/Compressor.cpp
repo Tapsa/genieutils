@@ -32,14 +32,18 @@ namespace genie
 static std::vector<char> inflateRaw(const std::vector<char> &compressed)
 {
   if (compressed.empty())
+  {
     return {};
+  }
 
   z_stream strm{};
   strm.next_in = reinterpret_cast<Bytef *>(const_cast<char *>(compressed.data()));
   strm.avail_in = static_cast<uInt>(compressed.size());
 
   if (inflateInit2(&strm, -15) != Z_OK)
+  {
     throw std::runtime_error("inflateInit2 failed");
+  }
 
   std::vector<char> out;
   out.resize(compressed.size() * 8);
@@ -49,7 +53,9 @@ static std::vector<char> inflateRaw(const std::vector<char> &compressed)
   while (ret != Z_STREAM_END)
   {
     if (offset >= out.size())
+    {
       out.resize(out.size() * 2);
+    }
 
     strm.next_out = reinterpret_cast<Bytef *>(out.data() + offset);
     strm.avail_out = static_cast<uInt>(out.size() - offset);
@@ -73,12 +79,15 @@ static std::vector<char> inflateRaw(const std::vector<char> &compressed)
 static std::vector<char> deflateRaw(const std::vector<char> &uncompressed)
 {
   if (uncompressed.empty())
+  {
     return {};
+  }
 
   z_stream strm{};
-  if (deflateInit2(&strm, Z_DEFAULT_COMPRESSION, Z_DEFLATED,
-                   -15, 9, Z_DEFAULT_STRATEGY) != Z_OK)
+  if (deflateInit2(&strm, Z_DEFAULT_COMPRESSION, Z_DEFLATED, -15, 9, Z_DEFAULT_STRATEGY) != Z_OK)
+  {
     throw std::runtime_error("deflateInit2 failed");
+  }
 
   strm.next_in = reinterpret_cast<Bytef *>(const_cast<char *>(uncompressed.data()));
   strm.avail_in = static_cast<uInt>(uncompressed.size());
@@ -91,7 +100,9 @@ static std::vector<char> deflateRaw(const std::vector<char> &uncompressed)
   while (ret != Z_STREAM_END)
   {
     if (offset >= out.size())
+    {
       out.resize(out.size() * 2);
+    }
 
     strm.next_out = reinterpret_cast<Bytef *>(out.data() + offset);
     strm.avail_out = static_cast<uInt>(out.size() - offset);
@@ -116,8 +127,7 @@ Compressor::Compressor()
 }
 
 //------------------------------------------------------------------------------
-Compressor::Compressor(ISerializable *obj) :
-  obj_(obj)
+Compressor::Compressor(ISerializable *obj) : obj_(obj)
 {
 }
 
@@ -145,8 +155,7 @@ void Compressor::beginCompression(void)
       startCompression();
       break;
 
-    default:
-      break;
+    default: break;
   }
 }
 
@@ -155,16 +164,9 @@ void Compressor::endCompression(void)
 {
   switch (obj_->getOperation())
   {
-    case ISerializable::OP_READ:
-      stopDecompression();
-      break;
-
-    case ISerializable::OP_WRITE:
-      stopCompression();
-      break;
-
-    default:
-      break;
+    case ISerializable::OP_READ:  stopDecompression(); break;
+    case ISerializable::OP_WRITE: stopCompression(); break;
+    default:                      break;
   }
 }
 
@@ -172,12 +174,12 @@ void Compressor::endCompression(void)
 void Compressor::decompress(std::istream &source, std::ostream &sink)
 {
   // Read the whole compressed stream into a vector
-  std::vector<char> compressed(
-      (std::istreambuf_iterator<char>(source)),
-      std::istreambuf_iterator<char>());
+  std::vector<char> compressed((std::istreambuf_iterator<char>(source)), std::istreambuf_iterator<char>());
 
   if (compressed.empty())
+  {
     return;
+  }
 
   std::vector<char> uncompressed = inflateRaw(compressed);
 
@@ -191,15 +193,12 @@ void Compressor::startDecompression(void)
   try
   {
     // Read the whole compressed stream into a vector
-    std::vector<char> compressed(
-        (std::istreambuf_iterator<char>(*istream_)),
-        std::istreambuf_iterator<char>());
+    std::vector<char> compressed((std::istreambuf_iterator<char>(*istream_)), std::istreambuf_iterator<char>());
 
     std::vector<char> uncompressed = inflateRaw(compressed);
 
     // Provide an istream over the uncompressed data
-    auto *ss = new std::stringstream(
-        std::string(uncompressed.begin(), uncompressed.end()));
+    auto *ss = new std::stringstream(std::string(uncompressed.begin(), uncompressed.end()));
     uncompressedIstream_.reset(ss);
   }
   catch (...)
@@ -233,7 +232,9 @@ void Compressor::stopCompression(void)
     // Get the data that was written into the buffered stream
     auto *ss = dynamic_cast<std::stringstream *>(bufferedStream_.get());
     if (!ss)
+    {
       throw std::runtime_error("unexpected stream type");
+    }
 
     std::string data = ss->str();
     std::vector<char> uncompressed(data.begin(), data.end());

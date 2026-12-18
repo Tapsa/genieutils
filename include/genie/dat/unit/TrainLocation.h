@@ -12,8 +12,8 @@ class TrainLocation : public QueueLocation
 {
 public:
   TrainLocation() = default;
-  TrainLocation(int16_t UnitID, int16_t TrainTime, uint8_t ButtonID, int32_t HotKeyID)
-    : QueueLocation(UnitID, TrainTime, ButtonID, HotKeyID)
+  TrainLocation(int16_t UnitID, int16_t TrainTime, uint8_t ButtonID, int32_t HotKeyID) :
+    QueueLocation(UnitID, TrainTime, ButtonID, HotKeyID)
   {
   }
 

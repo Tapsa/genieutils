@@ -50,12 +50,20 @@ unsigned short Bird::getDropSiteCount(void)
   if (gv <= GV_LatestDE2)
   {
     if (gv >= GV_C21)
+    {
       return static_cast<uint16_t>(DropSites.size());
+    }
+
     if (gv >= GV_C15)
+    {
       return 3;
+    }
   }
+
   if (gv >= GV_TEST)
+  {
     return 2;
+  }
   return 1;
 }
 
@@ -80,7 +88,10 @@ void Bird::serializeObject(void)
   serialize<uint8_t>(TaskSwapGroup);
   serialize<int16_t>(AttackSound);
   if (gv >= GV_AoEB)
+  {
     serialize<int16_t>(MoveSound); // 6.92
+  }
+
   if (gv >= GV_C4 && gv <= GV_LatestDE2)
   {
     serialize<uint32_t>(WwiseAttackSoundID);
@@ -89,7 +100,7 @@ void Bird::serializeObject(void)
   serialize<uint8_t>(RunPattern);
 
   if (gv < GV_AoK // 11.24
-  || gv >= GV_C15 && gv <= GV_LatestDE2)
+    || gv >= GV_C15 && gv <= GV_LatestDE2)
   {
     int16_t task_count;
     serializeSize<int16_t>(task_count, TaskList.size());
